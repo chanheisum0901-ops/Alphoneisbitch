@@ -1,0 +1,2120 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>傷寒論大作戰 · 期末通關寶典</title>
+  <style>
+    :root {
+      --bg: #F8F6F1;
+      --surface: #FFFFFF;
+      --surface-alt: #F2EEE5;
+      --primary: #2B4C59;
+      --primary-light: #3D6677;
+      --primary-soft: #E6EEF1;
+      --accent: #B84A39;
+      --accent-soft: #F9EAE7;
+      --mastery: #4A7C59;
+      --mastery-soft: #E8F2EB;
+      --gold: #A67C37;
+      --gold-soft: #F7F1E3;
+      --text: #2C2A27;
+      --text-muted: #6B655D;
+      --border: #E2DBD0;
+      --shadow-sm: 0 2px 8px rgba(43, 76, 89, 0.06);
+      --shadow-md: 0 6px 20px rgba(43, 76, 89, 0.09);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --font-sans: "PingFang TC", "Hiragino Sans GB", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: "Songti TC", "PMingLiU", "Noto Serif TC", "STSong", Georgia, serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Subtle paper texture header */
+    .app-header {
+      background: linear-gradient(135deg, #2B4C59 0%, #1F3943 100%);
+      color: #F8F6F1;
+      padding: 24px 16px 20px;
+      box-shadow: 0 4px 18px rgba(31, 57, 67, 0.18);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .app-header::before {
+      content: "傷寒雜病論";
+      position: absolute;
+      right: -12px;
+      top: 6px;
+      font-family: var(--font-serif);
+      font-size: 72px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.045);
+      letter-spacing: 8px;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 3.2vw, 2rem);
+      letter-spacing: 1.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .seal-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent);
+      color: #FFF;
+      font-family: var(--font-serif);
+      font-size: 0.78rem;
+      padding: 3px 8px;
+      border-radius: 5px;
+      letter-spacing: 1px;
+      border: 1px solid rgba(255,255,255,0.28);
+      font-weight: 600;
+    }
+
+    .brand-subtitle {
+      margin: 6px 0 14px;
+      font-size: 0.92rem;
+      color: rgba(248, 246, 241, 0.85);
+      letter-spacing: 0.8px;
+    }
+
+    /* Search Bar */
+    .search-wrap {
+      position: relative;
+      max-width: 680px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 40px 11px 40px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+      transition: all 0.2s ease;
+    }
+
+    .search-input:focus {
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(184, 74, 57, 0.28);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--primary);
+      font-size: 0.95rem;
+      pointer-events: none;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+    }
+
+    .search-clear.visible {
+      display: flex;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+    }
+
+    /* Dashboard Stats */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stat-value {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--primary);
+      font-family: var(--font-serif);
+    }
+
+    .stat-value.mastery { color: var(--mastery); }
+    .stat-value.accent { color: var(--accent); }
+
+    .stat-bar {
+      height: 6px;
+      background: var(--surface-alt);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .stat-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 0.35s ease;
+      background: var(--primary);
+    }
+
+    .stat-bar-fill.mastery { background: var(--mastery); }
+    .stat-bar-fill.accent { background: var(--accent); }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      scrollbar-width: none;
+    }
+
+    .nav-tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(43, 76, 89, 0.22);
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Knowledge Base Controls */
+    .kb-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .filter-pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-pill.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .filter-pill.wrong-pill.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn-ghost {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.83rem;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.18s ease;
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-alt);
+      border-color: var(--primary);
+    }
+
+    /* Accordion Chapters */
+    .chapter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .chapter-header {
+      width: 100%;
+      border: none;
+      background: linear-gradient(to right, #FFFFFF, #FAF8F3);
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      text-align: left;
+      border-bottom: 1px solid transparent;
+      transition: background 0.18s ease;
+    }
+
+    .chapter-header:hover {
+      background: #F4F0E7;
+    }
+
+    .chapter-card.open .chapter-header {
+      border-bottom-color: var(--border);
+      background: #F4F0E7;
+    }
+
+    .chapter-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .chapter-tag {
+      background: var(--primary);
+      color: #FFF;
+      font-size: 0.74rem;
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-weight: 600;
+    }
+
+    .chapter-tag.red { background: var(--accent); }
+    .chapter-tag.green { background: var(--mastery); }
+    .chapter-tag.gold { background: var(--gold); }
+
+    .chapter-title {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .chapter-chevron {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      transition: transform 0.22s ease;
+    }
+
+    .chapter-card.open .chapter-chevron {
+      transform: rotate(180deg);
+    }
+
+    .chapter-body {
+      display: none;
+      padding: 14px 16px 18px;
+    }
+
+    .chapter-card.open .chapter-body {
+      display: block;
+    }
+
+    .kb-subtitle {
+      font-family: var(--font-serif);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 14px 0 8px;
+      padding-left: 8px;
+      border-left: 3px solid var(--accent);
+    }
+
+    .kb-subtitle:first-child { margin-top: 2px; }
+
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 10px;
+    }
+
+    table.kb-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px;
+      font-size: 0.88rem;
+    }
+
+    table.kb-table th {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    table.kb-table td {
+      padding: 9px 11px;
+      border-bottom: 1px solid #EFEAE0;
+      vertical-align: top;
+      line-height: 1.55;
+    }
+
+    table.kb-table tr:last-child td { border-bottom: none; }
+    table.kb-table tr:nth-child(even) td { background: #FCFAF6; }
+
+    .key-term {
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .verse-text {
+      font-family: var(--font-serif);
+      color: #4A3728;
+      font-weight: 600;
+    }
+
+    mark.hl {
+      background: #FDE68A;
+      color: #1F2937;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    /* Flashcards */
+    .flashcard-stage {
+      perspective: 1200px;
+      max-width: 680px;
+      margin: 18px auto 16px;
+      height: 310px;
+    }
+
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+
+    .flashcard-inner.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .flashcard-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(160deg, #FFFFFF 0%, #F4F7F5 100%);
+      border-color: #C7D7CC;
+    }
+
+    .fc-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .fc-cat {
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .fc-mastered-badge {
+      background: var(--mastery-soft);
+      color: var(--mastery);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+      display: none;
+    }
+
+    .fc-mastered-badge.show { display: inline-block; }
+
+    .fc-content {
+      text-align: center;
+      margin: auto 0;
+      padding: 10px 0;
+      overflow-y: auto;
+    }
+
+    .fc-front-text {
+      font-family: var(--font-serif);
+      font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.5;
+    }
+
+    .fc-back-text {
+      font-size: 0.98rem;
+      color: var(--text);
+      line-height: 1.7;
+      text-align: left;
+    }
+
+    .fc-hint {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .fc-controls {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-primary, .btn-mastery, .btn-accent {
+      border: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFF;
+    }
+    .btn-primary:hover { background: var(--primary-light); }
+
+    .btn-mastery {
+      background: var(--mastery);
+      color: #FFF;
+    }
+    .btn-mastery.is-mastered {
+      background: var(--mastery-soft);
+      color: var(--mastery);
+      border: 1px solid var(--mastery);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #FFF;
+    }
+
+    /* Quiz Section */
+    .quiz-controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .quiz-mode-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .quiz-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 20px 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-badge-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .q-num {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.9rem;
+    }
+
+    .q-type {
+      font-size: 0.75rem;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .q-cat {
+      font-size: 0.75rem;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .q-stem {
+      font-size: 1.01rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 14px;
+      line-height: 1.6;
+    }
+
+    .q-options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--border);
+      background: #FCFAF6;
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.5;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-btn.correct {
+      background: var(--mastery-soft);
+      border-color: var(--mastery);
+      color: #1F4B2C;
+      font-weight: 600;
+    }
+
+    .opt-btn.wrong {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #7D291C;
+    }
+
+    .opt-letter {
+      font-weight: 700;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .q-exp {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: #F4F1EA;
+      border-left: 4px solid var(--primary);
+      font-size: 0.9rem;
+      color: var(--text);
+      display: none;
+    }
+
+    .q-exp.show { display: block; }
+    .q-exp.is-wrong { border-left-color: var(--accent); }
+    .q-exp.is-correct { border-left-color: var(--mastery); }
+
+    .mock-banner {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .mock-banner.show { display: flex; }
+
+    /* Case Drills */
+    .case-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .case-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .case-title {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0;
+    }
+
+    .case-prompt {
+      background: #FAF8F3;
+      border: 1px solid #E8E1D5;
+      border-radius: var(--radius-sm);
+      padding: 13px 15px;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+      line-height: 1.65;
+    }
+
+    .case-answer {
+      display: none;
+      margin-top: 12px;
+      padding: 14px 16px;
+      background: var(--mastery-soft);
+      border: 1px solid #BFD4C5;
+      border-left: 4px solid var(--mastery);
+      border-radius: var(--radius-sm);
+      font-size: 0.93rem;
+      line-height: 1.7;
+    }
+
+    .case-answer.show { display: block; }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-md);
+      color: var(--text-muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1F3943;
+      color: #FFF;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Footer */
+    .app-footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      padding: 20px 16px 36px;
+      border-top: 1px solid var(--border);
+      margin-top: 24px;
+    }
+
+    @media (max-width: 768px) {
+      .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .flashcard-stage {
+        height: 330px;
+      }
+      .app-header {
+        padding: 18px 14px 16px;
+      }
+      .chapter-body {
+        padding: 10px 10px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-row">
+        <h1 class="brand-title">
+          傷寒論大作戰 · 期末通關寶典
+          <span class="seal-badge">仲景學說</span>
+        </h1>
+      </div>
+      <p class="brand-subtitle">六經辨證 · 原文背誦 · 85題實戰題庫 · 病案演練</p>
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input id="globalSearch" class="search-input" type="text" placeholder="即時搜尋方劑（如桂枝湯、承氣湯）、證型、名詞解釋、原文條文……" />
+        <button id="clearSearchBtn" class="search-clear" title="清除搜尋">✕</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Dashboard Progress -->
+    <section class="dashboard-grid" aria-label="學習進度儀表板">
+      <div class="stat-card">
+        <div class="stat-label"><span>已掌握閃卡</span><span id="statCardPct">0%</span></div>
+        <div class="stat-value mastery" id="statCardCount">0 / 50</div>
+        <div class="stat-bar"><div class="stat-bar-fill mastery" id="barCard" style="width:0%"></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label"><span>刷題正確率</span><span>實戰</span></div>
+        <div class="stat-value" id="statAccuracy">--</div>
+        <div class="stat-bar"><div class="stat-bar-fill" id="barAcc" style="width:0%"></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label"><span>已完成題數</span><span id="statDonePct">0%</span></div>
+        <div class="stat-value" id="statDoneCount">0 / 85</div>
+        <div class="stat-bar"><div class="stat-bar-fill" id="barDone" style="width:0%"></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label"><span>錯題本</span><span>待攻克</span></div>
+        <div class="stat-value accent" id="statWrongCount">0</div>
+        <div class="stat-bar"><div class="stat-bar-fill accent" id="barWrong" style="width:0%"></div></div>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs" role="tablist">
+      <button class="tab-btn active" data-tab="kb">📚 知識庫</button>
+      <button class="tab-btn" data-tab="flashcards">🗂️ 高頻閃卡 (50)</button>
+      <button class="tab-btn" data-tab="quiz">✍️ 單選題庫 (85)</button>
+      <button class="tab-btn" data-tab="cases">🩺 經典病案與鑑別 (6)</button>
+    </nav>
+
+    <!-- TAB 1: KNOWLEDGE BASE -->
+    <section id="tab-kb" class="tab-panel active">
+      <div class="kb-toolbar">
+        <div class="pill-row" id="kbStatusText" style="font-size:0.88rem;color:var(--text-muted);">
+          點擊各章節標題展開或收合表格；使用上方搜尋欄可即時跨章節檢索並高亮關鍵字。
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn-ghost" id="btnExpandAll">全部展開</button>
+          <button class="btn-ghost" id="btnCollapseAll">全部收合</button>
+        </div>
+      </div>
+      <div id="kbContainer"></div>
+    </section>
+
+    <!-- TAB 2: FLASHCARDS -->
+    <section id="tab-flashcards" class="tab-panel">
+      <div class="quiz-controls">
+        <div class="pill-row" id="fcChapterFilters"></div>
+        <div class="quiz-mode-row">
+          <div class="pill-row" id="fcStatusFilters">
+            <button class="filter-pill active" data-status="all">全部狀態</button>
+            <button class="filter-pill" data-status="unmastered">未掌握</button>
+            <button class="filter-pill" data-status="mastered">已掌握</button>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span id="fcIndexLabel" style="font-size:0.86rem;color:var(--text-muted);font-weight:600;">1 / 50</span>
+            <button class="btn-ghost" id="btnFcShuffle">🔀 隨機洗牌</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="fcEmpty" class="empty-state" style="display:none;">
+        目前篩選條件下沒有符合的閃卡，請切換章節或掌握狀態。
+      </div>
+
+      <div id="fcArea">
+        <div class="flashcard-stage" id="fcStage">
+          <div class="flashcard-inner" id="fcInner">
+            <div class="flashcard-face flashcard-front">
+              <div class="fc-meta">
+                <span class="fc-cat" id="fcCat">總論</span>
+                <span class="fc-mastered-badge" id="fcMasteredBadge">✓ 已掌握</span>
+              </div>
+              <div class="fc-content">
+                <div class="fc-front-text" id="fcFront">載入中…</div>
+              </div>
+              <div class="fc-hint">點擊卡片翻轉查看答案與解析</div>
+            </div>
+            <div class="flashcard-face flashcard-back">
+              <div class="fc-meta">
+                <span class="fc-cat" id="fcCatBack">答案解析</span>
+                <span style="font-size:0.78rem;color:var(--mastery);font-weight:700;">背面</span>
+              </div>
+              <div class="fc-content">
+                <div class="fc-back-text" id="fcBack"></div>
+              </div>
+              <div class="fc-hint">再次點擊返回正面</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc-controls">
+          <button class="btn-ghost" id="btnFcPrev">← 上一張</button>
+          <button class="btn-mastery" id="btnFcMaster">✓ 標記已掌握</button>
+          <button class="btn-primary" id="btnFcNext">下一張 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: QUIZ -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="quiz-controls">
+        <div class="pill-row" id="quizCatFilters"></div>
+        <div class="quiz-mode-row">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn-primary" id="btnModeSequential">順序刷題</button>
+            <button class="btn-accent" id="btnModeMock">隨機組卷 (20題模擬)</button>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn-ghost" id="btnResetQuiz">重置作答紀錄</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mock-banner" id="mockBanner">
+        <span id="mockBannerText">🎲 隨機模擬測驗模式（共 20 題）</span>
+        <button class="btn-ghost" id="btnExitMock">退出模擬返回順序</button>
+      </div>
+
+      <div id="quizContainer"></div>
+    </section>
+
+    <!-- TAB 4: CASES -->
+    <section id="tab-cases" class="tab-panel">
+      <div class="kb-toolbar">
+        <div style="font-size:0.9rem;color:var(--text-muted);">
+          先自行審證立法、擬定方藥，再點擊「展開標準辨證與解析」核對關鍵鑑別點。
+        </div>
+        <button class="btn-ghost" id="btnToggleAllCases">展開 / 收合全部解析</button>
+      </div>
+      <div id="casesContainer"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    傷寒論大作戰 · 期末通關寶典｜離線單頁版 · 進度自動儲存於瀏覽器 localStorage
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================================================================
+    // STORAGE STATE
+    // =========================================================================
+    const STORAGE_KEY = "shanghanlun_review_v1";
+    let state = {
+      masteredCards: [],
+      quizAnswers: {},   // { qId: selectedIndex }
+      wrongIds: []       // [ qId, ... ]
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.masteredCards = Array.isArray(parsed.masteredCards) ? parsed.masteredCards : [];
+          state.quizAnswers = parsed.quizAnswers && typeof parsed.quizAnswers === "object" ? parsed.quizAnswers : {};
+          state.wrongIds = Array.isArray(parsed.wrongIds) ? parsed.wrongIds : [];
+        }
+      } catch (e) {
+        console.warn("無法讀取 localStorage:", e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn("無法寫入 localStorage:", e);
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove("show"), 1800);
+    }
+
+    // =========================================================================
+    // KNOWLEDGE BASE DATA
+    // =========================================================================
+    const KB_CHAPTERS = [
+      {
+        id: "ch0",
+        tag: "總論",
+        tagClass: "gold",
+        title: "總論：名詞解釋、傳變與合並病鑑別",
+        openDefault: true,
+        sections: [
+          {
+            subtitle: "核心名詞解釋",
+            headers: ["名詞", "釋義與要點"],
+            rows: [
+              ["傷寒", "廣義為一切外感熱病之總稱（《素問·熱論》：「今夫熱病者，皆傷寒之類也」）；狹義為外感風寒之邪，感而即發之病。"],
+              ["六經", "太陽、陽明、少陽（三陽經，主表、裡、半表半裡之實熱證）；太陰、少陰、厥陰（三陰經，主裡之虛寒證）。六經是經絡、臟腑、氣化功能的綜合概括。"],
+              ["六經辨證", "張仲景在《素問·熱論》基礎上，結合八綱與臟腑經絡學說，用以分析外感病演變規律與證候特點的辨證體系。"],
+              ["兩感", "陰陽兩經同時感受邪氣而發病，如太陽與少陰兩感，病情多危重。"],
+              ["八法", "汗、吐、下、和、溫、清、消、補。仲景《傷寒論》善用汗、吐、下、和、溫、清、補等治法。"]
+            ]
+          },
+          {
+            subtitle: "傳變規律、合病與並病鑑別",
+            headers: ["概念", "定義與特點"],
+            rows: [
+              ["循經傳", "按太陽→陽明→少陽→太陰→少陰→厥陰順序傳變。"],
+              ["越經傳", "隔一經或兩經以上相傳（如太陽直傳少陽或太陰）。"],
+              ["表裡傳", "相為表裡之兩經相傳（如太陽↔少陰、陽明↔太陰、少陽↔厥陰）。"],
+              ["直中", "邪氣不經三陽，直接侵入三陰經發病。"],
+              ["合病", "兩經或三經同時發病，無明顯先後次序（如太陽與陽明合病，葛根湯證）。"],
+              ["並病", "一經之證未罷，又出現另一經之證，有先後傳變次序（如太陽與少陽並病）。"]
+            ]
+          }
+        ]
+      },
+      {
+        id: "ch1",
+        tag: "第一章",
+        tagClass: "red",
+        title: "太陽病（提綱、表證、腑證、變證與類似證）",
+        openDefault: false,
+        sections: [
+          {
+            subtitle: "提綱與太陽病三大類型鑑別",
+            headers: ["證型", "主症", "病機與特徵", "治法／代表方"],
+            rows: [
+              ["太陽病提綱 (第1條)", "脈浮，頭項強痛而惡寒", "風寒襲表，衛陽被遏，營衛不和", "因勢利導，解表發汗"],
+              ["太陽中風 (第2條)", "發熱，汗出，惡風，脈緩（鼻鳴乾嘔）", "衛強營弱，營衛不和，腠理開泄", "解肌發表，調和營衛｜桂枝湯"],
+              ["太陽傷寒 (第3條)", "或已發熱或未發熱，必惡寒，體痛嘔逆，脈陰陽俱緊", "衛陽被遏，營陰鬱滯，腠理閉塞（無汗）", "發汗解表，宣肺平喘｜麻黃湯"],
+              ["溫病 (第6條)", "發熱而渴，不惡寒", "風溫熱邪襲表，易傷津液（忌辛溫發汗）", "辛涼解表"]
+            ]
+          },
+          {
+            subtitle: "桂枝湯類方與兼證（6方）",
+            headers: ["方劑", "適應證與鑑別要點", "組成加減"],
+            rows: [
+              ["桂枝湯", "太陽中風證：頭痛發熱、汗出惡風、脈浮緩", "桂枝、芍藥、甘草、生薑、大棗（啜熱稀粥溫覆）"],
+              ["桂枝加葛根湯", "太陽中風兼項背強几几", "桂枝湯＋葛根（升津舒筋）"],
+              ["桂枝加厚朴杏子湯", "太陽中風兼喘／素有喘病復感風寒", "桂枝湯＋厚朴、杏仁（降氣平喘）"],
+              ["桂枝加附子湯", "發汗太過，遂漏不止，惡風，小便難，四肢微急", "桂枝湯＋附子（溫經復陽，固表止汗）"],
+              ["桂枝去芍藥湯", "太陽病下之後，脈促胸滿者", "桂枝湯去芍藥（去陰柔，宣通胸陽）"],
+              ["桂枝去芍藥加附子湯", "上證若微惡寒者", "桂枝去芍藥湯＋附子（溫陽散寒）"]
+            ]
+          },
+          {
+            subtitle: "麻黃湯類方與表鬱輕證",
+            headers: ["方劑", "證候要點", "治法／組成特點"],
+            rows: [
+              ["麻黃湯", "惡寒發熱、無汗而喘、頭身痛、脈浮緊", "麻黃、桂枝、杏仁、甘草"],
+              ["葛根湯", "太陽病項背強几几，無汗惡風；或太陽陽明合病必自下利", "桂枝湯去？實為桂枝加葛根再加麻黃"],
+              ["大青龍湯", "太陽中風脈浮緊，不汗出而煩躁（表寒裡熱）", "麻黃湯加重麻黃，加石膏、薑、棗"],
+              ["小青龍湯", "傷寒表不解，心下有水氣（外寒內飲）：咳喘、乾嘔、痰白清稀", "麻黃、桂枝、芍藥、甘草、乾薑、細辛、五味子、半夏"],
+              ["桂枝麻黃各半湯", "表鬱輕證：發熱惡寒，熱多寒少，如瘧狀，一日二三度發，面赤身癢", "桂枝湯與麻黃湯各取三分之一"],
+              ["桂枝二麻黃一湯", "大汗出後，形似瘧，日再發，汗出必解", "桂枝湯2＋麻黃湯1"],
+              ["桂枝二越婢一湯", "發熱惡寒，熱多寒少，微煩（表鬱兼裡微熱）", "桂枝湯＋麻黃、石膏、生薑、大棗"]
+            ]
+          },
+          {
+            subtitle: "太陽腑證：蓄水證 vs 蓄血證",
+            headers: ["證型", "方劑", "核心鑑別點"],
+            rows: [
+              ["蓄水證（重）", "五苓散（豬苓、茯苓、澤瀉、白術、桂枝）", "小便不利、煩渴欲飲、水入則吐（水逆證）、脈浮數、消渴（膀胱氣化不利）"],
+              ["蓄水證（輕）", "茯苓甘草湯", "傷寒汗出而渴者五苓散，不渴者茯苓甘草湯；心下悸"],
+              ["蓄血證（輕）", "桃核承氣湯", "其人如狂，少腹急結，小便自利（熱結膀胱）"],
+              ["蓄血證（重）", "抵當湯（水蛭、虻蟲、桃仁、大黃）", "其人發狂，少腹硬滿，小便自利，脈沉結"],
+              ["蓄血證（緩）", "抵當丸", "少腹滿，應小便不利，今反利者，為有血也（峻藥緩圖）"]
+            ]
+          },
+          {
+            subtitle: "變證：治則、熱證、心陽虛、水氣、脾虛、腎陽虛、陰陽兩虛",
+            headers: ["類別", "方劑", "主症與關鍵詞"],
+            rows: [
+              ["變證治則 (第16條)", "觀其脈證，知犯何逆，隨證治之", "寒熱真假辨證核心原則"],
+              ["熱證", "梔子豉湯類", "虛煩不得眠，心中懊憹，反覆顛倒（加甘草治少氣；加生薑治嘔；配乾薑治下後復發汗）"],
+              ["熱證", "麻杏甘石湯", "汗出而喘，無大熱者（邪熱壅肺）"],
+              ["熱證", "葛根芩連湯", "協熱下利，利遂不止，脈促，喘而汗出"],
+              ["心陽虛", "桂枝甘草湯／桂枝甘草龍骨牡蠣湯／桂枝去芍藥加蜀漆牡蠣龍骨救逆湯／桂枝加桂湯／茯苓桂枝甘草大棗湯", "分別治：心悸欲得按（發汗過多）／煩躁／驚狂臥起不安／奔豚氣從少腹上衝心／臍下悸欲作奔豚"],
+              ["陽虛兼水氣", "苓桂術甘湯／真武湯／茯苓四逆湯", "苓桂術甘（心下逆滿氣上衝胸，起則頭眩）；真武湯（心下悸頭眩身瞤動振振欲擗地）；茯苓四逆（煩躁，陰陽兩虛以陽虛為主）"],
+              ["脾虛", "厚朴生薑半夏甘草人參湯／小建中湯／桂枝人參湯", "腹脹滿／心中悸而煩，裡急腹痛／協熱利下利不止，心下痞硬（表裡不解）"],
+              ["腎陽虛", "乾薑附子湯／四逆湯／茯苓四逆湯", "晝日煩躁不得眠，夜而安靜（孤陽浮越）／手足厥逆脈微細"],
+              ["陰陽兩虛", "芍藥甘草湯／芍藥甘草附子湯／炙甘草湯／甘草乾薑湯", "腳攣急／惡寒腳攣急／脈結代心動悸（陰陽兩虛）／胃陽虛咽乾煩躁吐逆"]
+            ]
+          },
+          {
+            subtitle: "結胸、臟結、痞證與類似證",
+            headers: ["病證", "方劑", "核心鑑別"],
+            rows: [
+              ["大結胸", "大陷胸湯（大黃、芒硝、甘遂）", "從心下至少腹硬滿而痛不可近，手不可近（水熱互結，峻下逐水）"],
+              ["大結胸（偏上）", "大陷胸丸", "結胸者項亦強，如柔痙狀"],
+              ["小結胸", "小陷胸湯（黃連、半夏、瓜蔞實）", "正在心下，按之則痛，脈浮滑"],
+              ["寒實結胸", "三物白散（桔梗、貝母、巴豆）", "無熱證者（寒實互結，溫下逐飲）"],
+              ["臟結", "無效／難治", "如結胸狀，飲食如故，時時下利，寸脈浮關脈小細沉緊，舌上白苔滑者難治"],
+              ["熱痞", "大黃黃連瀉心湯", "心下痞，按之濡，其脈關上浮者（麻沸湯漬）"],
+              ["熱痞兼陽虛", "附子瀉心湯", "心下痞，而復惡寒汗出者（附子別煮取汁）"],
+              ["寒熱錯雜痞", "半夏瀉心湯／生薑瀉心湯／甘草瀉心湯", "半夏（但滿而不痛，嘔逆腸鳴）；生薑（水飲食滯，乾噫食臭，腹中雷鳴下利）；甘草（客氣上逆，下利日數十行，穀不化，心煩不得安）"],
+              ["胃虛痰阻", "旋覆代赭湯", "心下痞硬，噫氣不除"],
+              ["下焦滑脫", "赤石脂禹餘糧湯", "下利不止，服理中不愈（利在下焦）"],
+              ["上熱下寒", "黃連湯", "胸中有熱，胃中有邪氣，腹中痛，欲嘔吐者"],
+              ["類似證：懸飲", "十棗湯（芫花、甘遂、大戟、大棗）", "脅下痛，乾嘔短氣，引脅下痛（峻下逐水）"],
+              ["類似證：痰實", "瓜蒂散", "胸中痞硬，氣上衝咽喉不得息（湧吐痰實）"]
+            ]
+          }
+        ]
+      },
+      {
+        id: "ch2",
+        tag: "第二章",
+        tagClass: "red",
+        title: "陽明病（提綱、熱證、三承氣湯、三急下、發黃與蓄血）",
+        openDefault: false,
+        sections: [
+          {
+            subtitle: "提綱與熱證",
+            headers: ["證型／方劑", "原文／主症要點", "治法與鑑別"],
+            rows: [
+              ["陽明病提綱 (第180條)", "陽明之為病，胃家實是也", "裡熱實證（燥熱亢盛，津傷便硬）"],
+              ["梔子豉湯證", "發汗吐下後，虛煩不得眠，心中懊憹", "無形鬱熱，宣鬱除煩"],
+              ["白虎湯證", "四大症：大熱、大汗出、大煩渴、脈洪大（或滑而厥）", "清熱生津（石膏、知母、甘草、粳米）"],
+              ["白虎加人參湯證", "大汗出後，大煩渴不解，脈洪大，舌上乾燥而煩，欲飲水數升，或背微惡寒", "熱盛兼氣津兩傷"],
+              ["豬苓湯證", "脈浮發熱，渴欲飲水，小便不利（陰虛有熱水熱互結）", "育陰潤燥，清熱利水（忌發汗，恐陰竭）"]
+            ]
+          },
+          {
+            subtitle: "陽明實證：三承氣湯比較與陽明三急下",
+            headers: ["方劑／概念", "組成與煎服", "證候特徵"],
+            rows: [
+              ["調胃承氣湯", "大黃、芒硝、炙甘草（少少溫服）", "燥熱初結：蒸蒸發熱，心煩，腹微滿，大便不通（無痞滿，重在「和」）"],
+              ["小承氣湯", "大黃、厚朴、枳實（無芒硝）", "痞滿為主：微煩，大便硬，潮熱，譫語（重在「除痞滿」，試服看是否轉矢氣）"],
+              ["大承氣湯", "大黃（後下）、芒硝（溶服）、厚朴、枳實（先煎）", "痞滿燥實四症俱全：日晡所潮熱，大便硬，繞臍痛，譫語，手足濈然汗出，脈沉實"],
+              ["麻子仁丸", "麻子仁、芍藥、枳實、大黃、厚朴、杏仁", "脾約證：趺陽脈浮而澀，小便數，大便硬（潤腸通便）"],
+              ["蜜煎導方", "蜂蜜煎熬成條", "津虧便硬，無裡熱實證者，外導通便"],
+              ["陽明三急下", "均用大承氣湯急下存陰", "①傷寒六七日目中不了了睛不和(252)；②陽明病發熱汗多者(253)；③發汗不解腹滿痛者(254)"]
+            ]
+          },
+          {
+            subtitle: "下法禁例、寒證、發黃與蓄血鑑別",
+            headers: ["類別", "方劑／要點", "說明"],
+            rows: [
+              ["下法禁例", "嘔多不可下／心下硬滿不可下／面合色赤不可下／津液自和不可下", "邪未入腑或陰津尚未成燥結時禁用攻下"],
+              ["陽明寒證", "吳茱萸湯", "食穀欲嘔（陽明胃中虛寒，濁陰上逆）"],
+              ["發黃三方", "茵陳蒿湯／梔子柏皮湯／麻黃連軺赤小豆湯", "茵陳蒿（濕熱裡實，但頭汗出腹微滿）；梔子柏皮（濕熱鬱表裡，發熱身黃無腹滿）；麻黃連軺（濕熱兼表，無汗身黃）"],
+              ["陽明蓄血", "抵當湯", "善忘（瘀熱內結於下焦血分，大便色黑易解，無如狂發狂與少腹急結）"]
+            ]
+          }
+        ]
+      },
+      {
+        id: "ch3",
+        tag: "第三章",
+        tagClass: "",
+        title: "少陽病（提綱、小柴胡湯、兼變證與熱入血室）",
+        openDefault: false,
+        sections: [
+          {
+            subtitle: "提綱、治禁與小柴胡湯",
+            headers: ["項目", "核心內容"],
+            rows: [
+              ["少陽提綱 (第263條)", "少陽之為病，口苦，咽乾，目眩也。"],
+              ["少陽治禁", "三禁：禁汗（防譫語）、禁吐（防驚悸）、禁下（防悸而驚）。唯一治法：和解少陽。"],
+              ["小柴胡湯四大主證 (96條)", "往來寒熱、胸脅苦滿、默默不欲飲食、心煩喜嘔（見一證便是，不必悉具）。"],
+              ["陽微結 vs 純陰結", "陽微結（邪在少陽，微惡寒，手足溫，脈微細，可與小柴胡湯）；純陰結（裏寒無熱，手足冷，惡寒無熱，脈沉細）。"]
+            ]
+          },
+          {
+            subtitle: "少陽兼變證方劑與熱入血室",
+            headers: ["方劑", "適應證要點"],
+            rows: [
+              ["柴胡桂枝湯", "傷寒六七日，發熱微惡寒，支節煩疼，微嘔，心下支結（少陽兼太陽表證未解）"],
+              ["大柴胡湯", "往來寒熱，胸脅苦滿，嘔不止，鬱鬱微煩，心下痞硬（少陽兼陽明裡實）"],
+              ["柴胡加芒硝湯", "柴胡證不解，潮熱，大便微硬（少陽兼陽明燥結輕證）"],
+              ["柴胡桂枝乾薑湯", "胸脅滿微結，小便不利，渴而不嘔，但頭汗出，往來寒熱，心煩（少陽兼水飲／膽熱脾寒）"],
+              ["柴胡加龍骨牡蠣湯", "胸滿煩驚，小便不利，譫語，一身盡重，不可轉側（少陽兼神志不安）"],
+              ["黃芩湯", "太陽與少陽合病，自下利者（清熱止利）"],
+              ["熱入血室", "婦人中風，經水適來／適斷，晝日明瞭，暮則譫語，如見鬼狀｜無犯胃氣及上二焦，刺期門或小柴胡湯"]
+            ]
+          }
+        ]
+      },
+      {
+        id: "ch4",
+        tag: "第四章",
+        tagClass: "green",
+        title: "太陰病（提綱、本證、兼表與腹痛辨治）",
+        openDefault: false,
+        sections: [
+          {
+            subtitle: "太陰病核心條文與方證",
+            headers: ["項目／方劑", "原文與要點", "辨治要領"],
+            rows: [
+              ["太陰提綱 (第273條)", "太陰之為病，腹滿而吐，食不下，自利益甚，時腹自痛。若下之，必胸下結硬。", "脾陽虛衰，寒濕內盛"],
+              ["太陰本證 (第277條)", "自利不渴者，屬太陰，以其臟有寒故也，當溫之，宜服四逆輩。", "溫中散寒（理中湯／四逆湯類）"],
+              ["太陰兼表", "太陰病，脈浮者，可發汗，宜桂枝湯。", "桂枝湯調和營衛，兼顧脾胃"],
+              ["太陰腹痛", "桂枝加芍藥湯 vs 桂枝加大黃湯", "腹滿時痛（脾絡不和）→桂枝加芍藥湯；大實痛（脾虛兼瘀熱/宿食）→桂枝加大黃湯"],
+              ["脾家實 vs 胃家實", "脾家實＝脾陽恢復，腐穢當去（太陰病自愈機轉）；胃家實＝陽明燥熱內結（實證）。", "期末高頻鑑別考點！"],
+              ["寒濕發黃", "茵陳理中湯／茵陳五苓散（後世補充）", "《傷寒論》第278條：傷寒脈浮而緩，手足自溫者，繫在太陰；太陰當發身黃，若小便自利者，不能發黃。"]
+            ]
+          }
+        ]
+      },
+      {
+        id: "ch5",
+        tag: "第五章",
+        tagClass: "",
+        title: "少陰病（寒化證、熱化證、兼表、三急下與咽痛四方）",
+        openDefault: false,
+        sections: [
+          {
+            subtitle: "提綱與寒化證",
+            headers: ["方劑／概念", "適應證與核心鑑別"],
+            rows: [
+              ["少陰提綱 (第281條)", "少陰之為病，脈微細，但欲寐也。"],
+              ["四逆湯", "心腎陽虛，陰寒內盛：脈沉微，手足厥冷，下利清穀，惡寒踡臥（生附子、乾薑、炙甘草）"],
+              ["通脈四逆湯", "陰盛格陽（裡寒外熱）：下利清穀，裡寒外熱，手足厥逆，脈微欲絕，身反不惡寒，其人面色赤（重用乾薑）"],
+              ["白通湯", "陰盛戴陽：少陰下利，面赤（蔥白、乾薑、生附子，通陽破陰）"],
+              ["白通加豬膽汁湯", "格拒不納藥：服白通湯後利不止，厥逆無脈，乾嘔煩者（加人尿、豬膽汁，反佐從治）"],
+              ["真武湯", "陽虛水泛：腹痛，小便不利，四肢沉重疼痛，自下利，或咳或嘔（茯苓、芍藥、白術、生薑、附子）"],
+              ["附子湯", "陽虛寒濕：身體痛，手足寒，骨節痛，脈沉（無下利嘔吐，重用附子、人參）"],
+              ["吳茱萸湯", "少陰吐利，手足逆冷，煩躁欲死者"],
+              ["桃花湯", "陽虛滑脫下利便膿血（赤石脂、乾薑、粳米）"]
+            ]
+          },
+          {
+            subtitle: "熱化證、陽鬱、兼表、三急下與咽痛四方",
+            headers: ["類別", "方劑", "要點"],
+            rows: [
+              ["熱化證", "黃連阿膠湯", "心中煩，不得臥（心腎不交，陰虛火旺）"],
+              ["熱化證", "豬苓湯", "下利六七日，咳而嘔渴，心煩不得眠（陰虛有熱，水熱互結）"],
+              ["陽鬱厥逆", "四逆散（柴胡、芍藥、枳實、甘草）", "少陰病，四逆，其人或咳或悸，或小便不利，或腹中痛，或泄利下重"],
+              ["兼表證", "麻黃附子細辛湯 vs 麻黃附子甘草湯", "始得之反發熱脈沉→細辛湯（溫經發汗）；二三日無裡證→甘草湯（微發汗）"],
+              ["少陰三急下", "均用大承氣湯", "①口燥咽乾(320)；②自利清水色純青心下必痛(321)；③腹脹不大便(322)"],
+              ["咽痛四方", "豬膚湯／甘草湯／桔梗湯／苦酒湯／半夏散及湯", "豬膚（虛火咽痛）；甘草（客熱輕證）；桔梗（痰熱咽痛）；苦酒（喉中生瘡，聲不出）；半夏散及湯（風寒痰阻咽痛）"]
+            ]
+          }
+        ]
+      },
+      {
+        id: "ch6",
+        tag: "第六章",
+        tagClass: "red",
+        title: "厥陰病（提綱、寒熱錯雜、寒證熱證、厥熱勝復與除中）",
+        openDefault: false,
+        sections: [
+          {
+            subtitle: "厥陰病提綱與主要方證",
+            headers: ["方劑／證型", "原文與關鍵症狀"],
+            rows: [
+              ["厥陰提綱 (第326條)", "厥陰之為病，消渴，氣上撞心，心中疼熱，飢而不欲食，食則吐蚘，下之利不止。"],
+              ["烏梅丸", "主治蚘厥、久利（寒熱錯雜，酸苦辛並用，安蚘止痛）"],
+              ["乾薑黃芩黃連人參湯", "傷寒本自寒下，醫復吐下之，寒格更逆吐下（食入口即吐）"],
+              ["麻黃升麻湯", "上熱下寒，咽喉不利，唾膿血，泄利不止，寸脈沉而遲，下部脈不至"],
+              ["當歸四逆湯", "手足厥寒，脈細欲絕者（血虛寒凝經脈）"],
+              ["當歸四逆加吳茱萸生薑湯", "上證兼其人內有久寒者"],
+              ["吳茱萸湯", "乾嘔，吐涎沫，頭痛者（厥陰肝寒濁陰上逆）"],
+              ["白頭翁湯", "熱利下重，欲飲水者（清熱解毒，涼肝止利）"]
+            ]
+          },
+          {
+            subtitle: "厥熱勝復、除中與厥逆分類",
+            headers: ["概念", "鑑別要點"],
+            rows: [
+              ["厥熱勝復", "發熱多、厥冷少 → 陽復病退；厥冷多、發熱少 → 陽衰病進；厥熱相等 → 陰陽相持。"],
+              ["除中", "傷寒脈遲，六七日而反與黃芩湯徹其熱，脈遲為寒，今與黃芩湯復除其熱，腹中應冷當不能食，今反能食者，名曰除中（胃氣將絕之危候，必死）。"],
+              ["厥逆分類", "熱厥（白虎湯／承氣湯，先熱後厥，脈滑）；寒厥（四逆湯，脈微欲絕，畏寒）；痰厥（瓜蒂散，寸脈乍緊）；水厥（茯苓甘草湯，先悸後厥）。"]
+            ]
+          }
+        ]
+      },
+      {
+        id: "ch7",
+        tag: "第七章",
+        tagClass: "gold",
+        title: "霍亂與差後勞復",
+        openDefault: false,
+        sections: [
+          {
+            subtitle: "霍亂病與差後勞復方證",
+            headers: ["類別", "方劑", "適應證"],
+            rows: [
+              ["霍亂", "五苓散 vs 理中丸", "霍亂頭痛發熱身疼痛，熱多欲飲水者→五苓散；寒多不用水者→理中丸"],
+              ["霍亂", "四逆湯／四逆加人參湯／通脈四逆加豬膽汁湯", "吐利汗出，發熱惡寒，四肢拘急手足厥冷→四逆湯；亡血／液脫→加人參；吐已下斷汗出厥逆脈微欲絕→通脈四逆加豬膽汁"],
+              ["差後勞復", "枳實梔子豉湯", "大病差後勞復者（若宿食加大黃）"],
+              ["差後勞復", "小柴胡湯", "傷寒差已後，更發熱（脈浮汗出／脈沉實下之）"],
+              ["差後水氣", "牡蠣澤瀉散", "大病差後，從腰以下有水氣者"],
+              ["差後脾虛", "理中丸", "大病差後喜唾，久不了了，胸上有寒"],
+              ["差後氣陰兩傷", "竹葉石膏湯", "傷寒解後，虛羸少氣，氣逆欲吐（餘熱未清，氣津兩傷）"]
+            ]
+          }
+        ]
+      },
+      {
+        id: "ch8",
+        tag: "附錄",
+        tagClass: "green",
+        title: "六經病欲解時對照表 & 核心背誦條文速查",
+        openDefault: false,
+        sections: [
+          {
+            subtitle: "六經病欲解時（必考！）",
+            headers: ["六經", "欲解時辰", "對應時間", "口訣記憶"],
+            rows: [
+              ["太陽病", "巳至未上", "09:00 – 15:00", "午時陽氣最盛（巳午未）"],
+              ["陽明病", "申至戌上", "15:00 – 21:00", "日晡所潮熱（申酉戌）"],
+              ["少陽病", "寅至辰上", "03:00 – 09:00", "生發之陽（寅卯辰）"],
+              ["太陰病", "亥至丑上", "21:00 – 03:00", "陰極轉溫（亥子丑）"],
+              ["少陰病", "子至寅上", "23:00 – 05:00", "一陽生（子丑寅）"],
+              ["厥陰病", "丑至卯上", "01:00 – 07:00", "陰盡陽生（丑寅卯）"]
+            ]
+          },
+          {
+            subtitle: "高頻核心背誦原文條文",
+            headers: ["條文號", "原文精要", "考點"],
+            rows: [
+              ["第1條", "太陽之為病，脈浮，頭項強痛而惡寒。", "太陽提綱"],
+              ["第6條", "太陽病，發熱而渴，不惡寒者，為溫病。", "溫病鑑別"],
+              ["第16條", "觀其脈證，知犯何逆，隨證治之。", "辨證論治總則"],
+              ["第96條", "傷寒五六日中風，往來寒熱，胸脅苦滿，默默不欲飲食，心煩喜嘔……小柴胡湯主之。", "少陽主證"],
+              ["第180條", "陽明之為病，胃家實是也。", "陽明提綱"],
+              ["第263條", "少陽之為病，口苦，咽乾，目眩也。", "少陽提綱"],
+              ["第273條", "太陰之為病，腹滿而吐，食不下，自利益甚，時腹自痛。", "太陰提綱"],
+              ["第281條", "少陰之為病，脈微細，但欲寐也。", "少陰提綱"],
+              ["第326條", "厥陰之為病，消渴，氣上撞心，心中疼熱，飢而不欲食，食則吐蚘。", "厥陰提綱"]
+            ]
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 50 FLASHCARDS DATA
+    // =========================================================================
+    const FLASHCARDS = [
+      { id: 1, cat: "總論", q: "《傷寒論》廣義與狹義「傷寒」有何區別？", a: "廣義指一切外感熱病之總稱（《素問·熱論》）；狹義指外感風寒之邪、感而即發之病。" },
+      { id: 2, cat: "總論", q: "什麼是「合病」？什麼是「並病」？", a: "合病：兩經或三經同時發病，無先後次序（如太陽陽明合病）；\n並病：一經未罷又現另一經證，有先後傳變次序。" },
+      { id: 3, cat: "總論", q: "何謂「兩感」？", a: "互為表裡的陰陽兩經同時感受邪氣而發病，如太陽與少陰兩感，病情多危重。" },
+      { id: 4, cat: "總論", q: "六經病「表裡傳」有哪些配對？", a: "太陽 ↔ 少陰；陽明 ↔ 太陰；少陽 ↔ 厥陰。" },
+      { id: 5, cat: "總論", q: "六經病欲解時口訣？", a: "太陽巳至未(9-15)；陽明申至戌(15-21)；少陽寅至辰(3-9)；太陰亥至丑(21-3)；少陰子至寅(23-5)；厥陰丑至卯(1-7)。" },
+      { id: 6, cat: "太陽", q: "太陽病提綱原文？", a: "第1條：「太陽之為病，脈浮，頭項強痛而惡寒。」" },
+      { id: 7, cat: "太陽", q: "太陽中風與太陽傷寒如何鑑別？", a: "中風：發熱、汗出、惡風、脈緩（桂枝湯）；\n傷寒：無汗、惡寒、體痛、嘔逆、喘、脈陰陽俱緊（麻黃湯）。" },
+      { id: 8, cat: "太陽", q: "溫病提綱原文？禁忌為何？", a: "第6條：「太陽病，發熱而渴，不惡寒者，為溫病。」忌辛溫發汗（誤汗變風溫）。" },
+      { id: 9, cat: "太陽", q: "桂枝湯服後調護要點？", a: "服已須臾，啜熱稀粥一升餘以助藥力，溫覆令一時許，遍身漐漐微似有汗者益佳，不可令如水流漓。" },
+      { id: 10, cat: "太陽", q: "桂枝加葛根湯 vs 葛根湯主治區別？", a: "桂枝加葛根湯：項背強几几，汗出惡風（表虛）；\n葛根湯：項背強几几，無汗惡風（表實，或太陽陽明合病下利）。" },
+      { id: 11, cat: "太陽", q: "大青龍湯與小青龍湯主治鑑別？", a: "大青龍湯：外寒內熱（脈浮緊，無汗而煩躁）；\n小青龍湯：外寒內飲（傷寒表不解，心下有水氣，咳喘乾嘔）。" },
+      { id: 12, cat: "太陽", q: "太陽表鬱輕證三方為何？", a: "桂枝麻黃各半湯（如瘧狀日二三發）、桂枝二麻黃一湯（日再發汗出必解）、桂枝二越婢一湯（熱多寒少兼微煩）。" },
+      { id: 13, cat: "太陽", q: "五苓散證與茯苓甘草湯證如何區分？", a: "「傷寒汗出而渴者，五苓散主之；不渴者，茯苓甘草湯主之。」五苓散有小便不利、水逆吐水。" },
+      { id: 14, cat: "太陽", q: "太陽蓄血證輕、重、緩三方？", a: "輕：桃核承氣湯（如狂、少腹急結）；重：抵當湯（發狂、少腹硬滿）；緩：抵當丸（峻藥緩圖）。" },
+      { id: 15, cat: "太陽", q: "第16條「變證治則」原文？", a: "「觀其脈證，知犯何逆，隨證治之。」" },
+      { id: 16, cat: "太陽", q: "梔子豉湯證核心症狀？", a: "虛煩不得眠，心中懊憹，反覆顛倒（無形鬱熱擾胸）。" },
+      { id: 17, cat: "太陽", q: "麻杏甘石湯與葛根芩連湯主治？", a: "麻杏甘石：汗出而喘，無大熱者（邪熱壅肺）；\n葛根芩連：協熱下利，利遂不止，脈促喘汗。" },
+      { id: 18, cat: "太陽", q: "太陽心陽虛五方中，治「臍下悸欲作奔豚」與「氣上衝心」各用何方？", a: "臍下悸欲作奔豚：茯苓桂枝甘草大棗湯；\n氣從少腹上衝心：桂枝加桂湯。" },
+      { id: 19, cat: "太陽", q: "真武湯與苓桂術甘湯鑑別？", a: "苓桂術甘湯：中焦脾陽虛，心下逆滿、氣上衝胸、起則頭眩；\n真武湯：腎陽虛水泛，心下悸、頭眩、身瞤動、振振欲擗地。" },
+      { id: 20, cat: "太陽", q: "大結胸、小結胸、寒實結胸主方？", a: "大結胸：大陷胸湯（痛不可近）；小結胸：小陷胸湯（按之則痛）；寒實結胸：三物白散（無熱證）。" },
+      { id: 21, cat: "太陽", q: "三瀉心湯（半夏／生薑／甘草）鑑別要點？", a: "半夏：嘔逆腸鳴但滿不痛；\n生薑：乾噫食臭、腹中雷鳴下利（水飲食滯）；\n甘草：下利日數十行、穀不化、心煩不得安（胃氣虛甚）。" },
+      { id: 22, cat: "太陽", q: "旋覆代赭湯主治病機？", a: "胃氣虛弱，痰濁內阻：心下痞硬，噫氣不除。" },
+      { id: 23, cat: "太陽", q: "十棗湯與瓜蒂散各屬何種治法？", a: "十棗湯：峻下逐水（懸飲脅下痛）；瓜蒂散：湧吐痰實（胸中痞硬，氣上衝咽喉不得息）。" },
+      { id: 24, cat: "陽明", q: "陽明病提綱原文？", a: "第180條：「陽明之為病，胃家實是也。」" },
+      { id: 25, cat: "陽明", q: "白虎湯與白虎加人參湯鑑別？", a: "白虎湯治熱盛（四大症）；白虎加人參湯治熱盛兼氣津兩傷（背微惡寒、時時惡風、口舌乾渴飲水數升）。" },
+      { id: 26, cat: "陽明", q: "三承氣湯之組成差異？", a: "調胃：大黃、芒硝、炙甘草；\n小承氣：大黃、厚朴、枳實；\n大承氣：大黃（後下）、芒硝、厚朴、枳實（先煎）。" },
+      { id: 27, cat: "陽明", q: "陽明三急下的三條原文條件（均用大承氣湯）？", a: "①傷寒六七日目中不了了睛不和(252)；②發熱汗多者(253)；③發汗不解腹滿痛者(254)。" },
+      { id: 28, cat: "陽明", q: "陽明發黃證三方鑑別？", a: "茵陳蒿湯（濕熱裡實，但頭汗出腹微滿）；梔子柏皮湯（濕熱發黃無腹滿）；麻黃連軺赤小豆湯（濕熱兼表無汗）。" },
+      { id: 29, cat: "陽明", q: "陽明蓄血與太陽蓄血主要鑑別點？", a: "太陽蓄血：少腹急結或硬滿，其人如狂或發狂（抵當湯/桃核承氣）；\n陽明蓄血：其人喜忘，大便色黑易解，無發狂（抵當湯）。" },
+      { id: 30, cat: "少陽", q: "少陽病提綱原文？", a: "第263條：「少陽之為病，口苦，咽乾，目眩也。」" },
+      { id: 31, cat: "少陽", q: "少陽病三禁為何？", a: "禁汗、禁吐、禁下。唯一治法為「和解少陽」。" },
+      { id: 32, cat: "少陽", q: "小柴胡湯四大主證（第96條）？", a: "往來寒熱、胸脅苦滿、默默不欲飲食、心煩喜嘔（見一證便是）。" },
+      { id: 33, cat: "少陽", q: "陽微結與純陰結如何鑑別？", a: "陽微結：半表半裡熱微結，手足溫、可小柴胡湯；\n純陰結：裏寒無熱，手足冷、脈沉細，不可汗下。" },
+      { id: 34, cat: "少陽", q: "大柴胡湯主治特點？", a: "少陽兼陽明裡實：往來寒熱、胸脅苦滿、嘔不止、鬱鬱微煩、心下痞硬。" },
+      { id: 35, cat: "少陽", q: "柴胡桂枝乾薑湯與柴胡加龍骨牡蠣湯鑑別？", a: "柴胡桂枝乾薑湯：胸脅滿微結、小便不利、渴而不嘔、但頭汗出；\n柴胡加龍骨牡蠣湯：胸滿煩驚、譫語、一身盡重不可轉側。" },
+      { id: 36, cat: "少陽", q: "熱入血室表現與治法？", a: "婦人經水適來或適斷，晝日明瞭，暮則譫語如見鬼狀。治宜小柴胡湯或刺期門穴。" },
+      { id: 37, cat: "太陰", q: "太陰病提綱原文？", a: "第273條：「太陰之為病，腹滿而吐，食不下，自利益甚，時腹自痛。」" },
+      { id: 38, cat: "太陰", q: "「脾家實」與「胃家實」有何不同？", a: "脾家實＝脾陽恢復，腐穢當去，為太陰病自愈機轉；\n胃家實＝陽明燥熱內結，為實證。" },
+      { id: 39, cat: "太陰", q: "桂枝加芍藥湯 vs 桂枝加大黃湯？", a: "桂枝加芍藥湯：太陰腹滿時痛（脾絡不和）；\n桂枝加大黃湯：太陰大實痛（兼宿食瘀熱）。" },
+      { id: 40, cat: "少陰", q: "少陰病提綱原文？", a: "第281條：「少陰之為病，脈微細，但欲寐也。」" },
+      { id: 41, cat: "少陰", q: "四逆湯、通脈四逆湯、白通湯、白通加豬膽汁湯鑑別？", a: "四逆（陽虛陰盛）；通脈四逆（陰盛格陽，面赤身反不惡寒）；白通（戴陽下利面赤）；白通加豬膽汁（格拒反佐防嘔吐）。" },
+      { id: 42, cat: "少陰", q: "真武湯與附子湯鑑別？", a: "兩方僅差一味：真武湯有生薑（偏溫陽利水，治水泛下利）；附子湯有人參（偏溫陽益氣散寒，治身痛骨節痛）。" },
+      { id: 43, cat: "少陰", q: "少陰熱化證兩大名方？", a: "黃連阿膠湯（心中煩不得臥，心腎不交）；豬苓湯（陰虛有熱，水熱互結，小便不利心煩渴）。" },
+      { id: 44, cat: "少陰", q: "少陰兼表二方鑑別？", a: "麻黃附子細辛湯（始得之反發熱脈沉，溫經發汗）；麻黃附子甘草湯（二三日無裡證，微發汗）。" },
+      { id: 45, cat: "少陰", q: "少陰三急下三條原文條件（均用大承氣湯）？", a: "①口燥咽乾(320)；②自利清水色純青，心下必痛，口乾燥(321)；③腹脹不大便(322)。" },
+      { id: 46, cat: "厥陰", q: "厥陰病提綱原文？", a: "第326條：「厥陰之為病，消渴，氣上撞心，心中疼熱，飢而不欲食，食則吐蚘。」" },
+      { id: 47, cat: "厥陰", q: "烏梅丸、當歸四逆湯、白頭翁湯主治？", a: "烏梅丸：蚘厥久利（寒熱錯雜）；當歸四逆：手足厥寒脈細欲絕（血虛寒凝）；白頭翁：熱利下重欲飲水。" },
+      { id: 48, cat: "厥陰", q: "何謂「除中」？預後如何？", a: "本為裡寒不能食，反能驟食，名曰除中，為胃氣將絕、殘餘之陽盡出之危候，必死。" },
+      { id: 49, cat: "霍亂勞復", q: "霍亂證中五苓散與理中丸如何選擇？", a: "熱多欲飲水者→五苓散；寒多不用水者→理中丸。" },
+      { id: 50, cat: "霍亂勞復", q: "竹葉石膏湯治差後何證？", a: "「傷寒解後，虛羸少氣，氣逆欲吐，竹葉石膏湯主之。」（餘熱未清，氣津兩傷）。" }
+    ];
+
+    // =========================================================================
+    // 85 MULTIPLE-CHOICE QUESTIONS (ZERO PLACEHOLDERS)
+    // =========================================================================
+    const QUESTIONS = [
+      // --- 總論與太陽病 (28題) ---
+      { id: 1, cat: "總論與太陽", type: "A1", q: "《傷寒論》第1條太陽病提綱為：", opts: ["脈浮，頭項強痛而惡寒", "發熱，汗出，惡風，脈緩", "惡寒，體痛，嘔逆，脈陰陽俱緊", "發熱而渴，不惡寒"], ans: 0, exp: "太陽病提綱為「脈浮，頭項強痛而惡寒」。B為中風，C為傷寒，D為溫病。" },
+      { id: 2, cat: "總論與太陽", type: "A1", q: "太陽中風與太陽傷寒最關鍵的鑑別點是：", opts: ["是否發熱", "有無汗出與脈浮緩／浮緊", "有無頭痛", "是否嘔吐"], ans: 1, exp: "中風衛強營弱，汗出惡風脈緩；傷寒腠理閉塞，無汗惡寒脈緊。" },
+      { id: 3, cat: "總論與太陽", type: "A1", q: "「太陽病，發熱而渴，不惡寒者」屬於：", opts: ["風溫", "溫病", "太陽中風", "蓄水證"], ans: 1, exp: "第6條明言此為溫病，忌辛溫發汗。" },
+      { id: 4, cat: "總論與太陽", type: "A1", q: "《傷寒論》太陽病欲解時為：", opts: ["寅至辰上", "巳至未上", "申至戌上", "亥至丑上"], ans: 1, exp: "太陽欲解時為巳至未上（9:00–15:00）。" },
+      { id: 5, cat: "總論與太陽", type: "A1", q: "兩經或三經同時發病，無先後次序者，稱為：", opts: ["循經傳", "越經傳", "合病", "並病"], ans: 2, exp: "合病指同時發病無先後；並病指一經未罷又見另一經。" },
+      { id: 6, cat: "總論與太陽", type: "A2", q: "患者發熱，汗出，惡風，項背強几几，脈浮緩。最宜選用：", opts: ["麻黃湯", "葛根湯", "桂枝加葛根湯", "桂枝加附子湯"], ans: 2, exp: "汗出惡風為太陽中風，兼項背強几几，用桂枝加葛根湯。" },
+      { id: 7, cat: "總論與太陽", type: "A2", q: "患者發熱惡寒，無汗，喘，項背強几几，下利。最宜選用：", opts: ["桂枝加葛根湯", "葛根湯", "大青龍湯", "小青龍湯"], ans: 1, exp: "太陽與陽明合病必自下利，無汗項背強几几，屬葛根湯證。" },
+      { id: 8, cat: "總論與太陽", type: "A1", q: "桂枝湯服後調護法中，錯誤的是：", opts: ["啜熱稀粥一升餘", "溫覆令微似有汗", "令汗如水流漓以速愈", "若一服汗出病差，停後服"], ans: 2, exp: "仲景明言「不可令如水流漓，病必不除」。" },
+      { id: 9, cat: "總論與太陽", type: "A2", q: "發汗太過，遂漏不止，惡風，小便難，四肢微急難以屈伸者，宜用：", opts: ["桂枝加附子湯", "桂枝去芍藥加附子湯", "桂枝加厚朴杏子湯", "茯苓四逆湯"], ans: 0, exp: "此為發汗太過傷陽傷津之桂枝加附子湯證。" },
+      { id: 10, cat: "總論與太陽", type: "A2", q: "太陽病下之後，脈促胸滿，微惡寒者，宜選：", opts: ["桂枝湯", "桂枝去芍藥湯", "桂枝去芍藥加附子湯", "小陷胸湯"], ans: 2, exp: "下後脈促胸滿用桂枝去芍藥湯；若微惡寒，加附子溫陽。" },
+      { id: 11, cat: "總論與太陽", type: "A1", q: "大青龍湯證的核心病機是：", opts: ["外寒內飲", "表寒裡熱", "衛強營弱", "脾虛濕盛"], ans: 1, exp: "大青龍湯主治表寒裡熱，表現為不汗出而煩躁、脈浮緊。" },
+      { id: 12, cat: "總論與太陽", type: "A2", q: "患者外有惡寒發熱無汗，內有乾嘔咳喘、痰白清稀，脈浮緊。宜用：", opts: ["大青龍湯", "小青龍湯", "麻杏甘石湯", "苓桂術甘湯"], ans: 1, exp: "傷寒表不解，心下有水氣，屬小青龍湯證。" },
+      { id: 13, cat: "總論與太陽", type: "A1", q: "「發熱惡寒，熱多寒少，一日二三度發，面赤身癢」，最宜：", opts: ["桂枝麻黃各半湯", "桂枝二越婢一湯", "桂枝二麻黃一湯", "桂枝湯"], ans: 0, exp: "此為太陽表鬱輕證之桂枝麻黃各半湯證。" },
+      { id: 14, cat: "總論與太陽", type: "A1", q: "「傷寒汗出而渴者，五苓散主之；不渴者，____主之。」", opts: ["苓桂術甘湯", "豬苓湯", "茯苓甘草湯", "真武湯"], ans: 2, exp: "太陽蓄水證重者渴用五苓散，輕者不渴用茯苓甘草湯。" },
+      { id: 15, cat: "總論與太陽", type: "A2", q: "患者太陽表證未解，兼見消渴、小便不利、水入則吐，脈浮數。此為：", opts: ["水逆證，五苓散", "蓄血證，桃核承氣湯", "陽明熱證，白虎湯", "陰虛水停，豬苓湯"], ans: 0, exp: "渴欲飲水、水入則吐者，名曰水逆，五苓散主之。" },
+      { id: 16, cat: "總論與太陽", type: "A1", q: "桃核承氣湯證與抵當湯證的主要區別是：", opts: ["有無惡寒", "如狂、少腹急結 vs 發狂、少腹硬滿", "小便是否不利", "有無發熱"], ans: 1, exp: "兩者小便皆自利。桃核承氣偏輕（如狂、急結），抵當湯偏重（發狂、硬滿）。" },
+      { id: 17, cat: "總論與太陽", type: "A1", q: "《傷寒論》治變證的總原則（第16條）是：", opts: ["但見一證便是", "先表後裡", "觀其脈證，知犯何逆，隨證治之", "急下存陰"], ans: 2, exp: "第16條「觀其脈證，知犯何逆，隨證治之」。" },
+      { id: 18, cat: "總論與太陽", type: "A2", q: "發汗吐下後，虛煩不得眠，心中懊憹，反覆顛倒。最宜用：", opts: ["梔子豉湯", "黃連阿膠湯", "酸棗仁湯", "甘草瀉心湯"], ans: 0, exp: "無形鬱熱擾胸，梔子豉湯宣鬱除煩。" },
+      { id: 19, cat: "總論與太陽", type: "A2", q: "發汗後，不可更行桂枝湯。汗出而喘，無大熱者，可與：", opts: ["麻黃湯", "麻杏甘石湯", "桂枝加厚朴杏子湯", "小青龍湯"], ans: 1, exp: "邪熱壅肺，汗出而喘無大熱，麻杏甘石湯主之。" },
+      { id: 20, cat: "總論與太陽", type: "A2", q: "太陽病，桂枝證，醫反下之，利遂不止，脈促，喘而汗出者，宜用：", opts: ["理中湯", "桂枝人參湯", "葛根芩連湯", "白頭翁湯"], ans: 2, exp: "表證誤下，熱陷陽明，協熱下利，葛根芩連湯主之。" },
+      { id: 21, cat: "總論與太陽", type: "A1", q: "發汗過多，其人叉手自冒心，心下悸欲得按者，宜用：", opts: ["桂枝甘草湯", "桂枝加桂湯", "炙甘草湯", "茯苓四逆湯"], ans: 0, exp: "心陽虛之輕證，桂枝甘草湯辛甘化陽。" },
+      { id: 22, cat: "總論與太陽", type: "A1", q: "發汗後，其人臍下悸者，欲作奔豚，主方為：", opts: ["桂枝加桂湯", "茯苓桂枝甘草大棗湯", "苓桂術甘湯", "真武湯"], ans: 1, exp: "臍下悸欲作奔豚用茯苓桂枝甘草大棗湯；氣從少腹上衝心用桂枝加桂湯。" },
+      { id: 23, cat: "總論與太陽", type: "A1", q: "傷寒脈結代，心動悸，主方為：", opts: ["小建中湯", "炙甘草湯", "桂枝甘草湯", "桂枝去芍藥加附子湯"], ans: 1, exp: "炙甘草湯益氣養血、滋陰復脈，治陰陽氣血兩虛。" },
+      { id: 24, cat: "總論與太陽", type: "A1", q: "大結胸證的主症與主方是：", opts: ["按之則痛，小陷胸湯", "按之濡，大黃黃連瀉心湯", "從心下至少腹硬滿而痛不可近，大陷胸湯", "無熱證，三物白散"], ans: 2, exp: "大結胸水熱互結，硬滿痛不可近，大陷胸湯主之。" },
+      { id: 25, cat: "總論與太陽", type: "A2", q: "患者心下痞，按之濡，其脈關上浮，不惡寒無汗出。宜選：", opts: ["大黃黃連瀉心湯", "附子瀉心湯", "半夏瀉心湯", "生薑瀉心湯"], ans: 0, exp: "純屬熱痞，大黃黃連瀉心湯（麻沸湯漬）瀉熱消痞。" },
+      { id: 26, cat: "總論與太陽", type: "A1", q: "「乾噫食臭，脅下有水氣，腹中雷鳴，下利」，屬何方主治？", opts: ["半夏瀉心湯", "生薑瀉心湯", "甘草瀉心湯", "旋覆代赭湯"], ans: 1, exp: "生薑瀉心湯治水飲食滯之痞證，乾噫食臭為特徵。" },
+      { id: 27, cat: "總論與太陽", type: "A1", q: "傷寒發汗，若吐若下，解後，心下痞硬，噫氣不除者，主方為：", opts: ["半夏瀉心湯", "生薑瀉心湯", "旋覆代赭湯", "黃連湯"], ans: 2, exp: "胃虛痰阻，氣逆不降，旋覆代赭湯主之。" },
+      { id: 28, cat: "總論與太陽", type: "A1", q: "十棗湯主治懸飲之特徵表現是：", opts: ["胸中痞硬氣上衝咽喉", "脅下痛，乾嘔短氣，引脅下痛", "心下痞按之濡", "脈結代心動悸"], ans: 1, exp: "十棗湯峻下逐水，治飲邪停於胸脅。" },
+
+      // --- 陽明病 (14題) ---
+      { id: 29, cat: "陽明", type: "A1", q: "陽明病提綱原文為：", opts: ["胃家實是也", "口苦咽乾目眩也", "腹滿而吐", "脈微細但欲寐"], ans: 0, exp: "第180條：「陽明之為病，胃家實是也。」" },
+      { id: 30, cat: "陽明", type: "A1", q: "陽明病欲解時為：", opts: ["巳至未上", "申至戌上", "寅至辰上", "亥至丑上"], ans: 1, exp: "陽明欲解時為申至戌上（15:00–21:00）。" },
+      { id: 31, cat: "陽明", type: "A2", q: "大汗出後，大煩渴不解，脈洪大，舌上乾燥而煩，欲飲水數升，背微惡寒。宜用：", opts: ["白虎湯", "白虎加人參湯", "五苓散", "豬苓湯"], ans: 1, exp: "熱盛傷津兼氣虛，白虎加人參湯主之。" },
+      { id: 32, cat: "陽明", type: "A1", q: "以下哪項不是大承氣湯的組成藥物？", opts: ["大黃", "芒硝", "厚朴", "甘草"], ans: 3, exp: "大承氣湯含大黃、芒硝、厚朴、枳實，無甘草（甘草在調胃承氣湯）。" },
+      { id: 33, cat: "陽明", type: "A1", q: "小承氣湯與大承氣湯的主要組成差別是：", opts: ["小承氣無大黃", "小承氣無芒硝", "小承氣無厚朴", "小承氣加甘草"], ans: 1, exp: "小承氣湯為大黃、厚朴、枳實，無芒硝。" },
+      { id: 34, cat: "陽明", type: "A1", q: "調胃承氣湯的功用偏重於：", opts: ["瀉熱和胃，軟堅潤燥", "除痞滿", "峻下熱結", "潤腸通便"], ans: 0, exp: "調胃承氣含炙甘草緩和藥性，重在和胃潤燥。" },
+      { id: 35, cat: "陽明", type: "A1", q: "以下哪一項不屬於「陽明三急下」？", opts: ["傷寒六七日，目中不了了，睛不和", "陽明病發熱汗多者", "發汗不解，腹滿痛者", "大便硬，小便數，脾約證"], ans: 3, exp: "脾約證屬麻子仁丸證，不屬急下證。" },
+      { id: 36, cat: "陽明", type: "A2", q: "患者跌陽脈浮而澀，小便數，大便硬，無譫語潮熱。最宜選用：", opts: ["大承氣湯", "小承氣湯", "麻子仁丸", "白虎湯"], ans: 2, exp: "腸燥津虧、脾約便硬，麻子仁丸主之。" },
+      { id: 37, cat: "陽明", type: "A1", q: "陽明病，津虧便硬且無裡熱實證時，可選用的外導法是：", opts: ["十棗湯", "蜜煎導方", "調胃承氣湯", "豬苓湯"], ans: 1, exp: "蜜煎導為外導潤腸通便之法。" },
+      { id: 38, cat: "陽明", type: "A1", q: "陽明病「食穀欲嘔者」，屬下列何方證？", opts: ["小柴胡湯", "吳茱萸湯", "半夏瀉心湯", "大承氣湯"], ans: 1, exp: "陽明胃中虛寒，濁陰上逆，吳茱萸湯主之。" },
+      { id: 39, cat: "陽明", type: "A1", q: "陽明發黃三方中，治「但頭汗出，身無汗，小便不利，腹微滿」者為：", opts: ["茵陳蒿湯", "梔子柏皮湯", "麻黃連軺赤小豆湯", "五苓散"], ans: 0, exp: "濕熱裡實發黃，茵陳蒿湯清熱利濕退黃。" },
+      { id: 40, cat: "陽明", type: "A1", q: "陽明發黃證中，濕熱兼表鬱無汗者宜用：", opts: ["茵陳蒿湯", "梔子柏皮湯", "麻黃連軺赤小豆湯", "大青龍湯"], ans: 2, exp: "麻黃連軺赤小豆湯清熱利濕兼解表。" },
+      { id: 41, cat: "陽明", type: "A1", q: "「陽明證，其人喜忘者，必有蓄血。」應當用何方治療？", opts: ["桃核承氣湯", "抵當湯", "大承氣湯", "小承氣湯"], ans: 1, exp: "陽明蓄血喜忘、屎雖硬大便反易其色必黑，抵當湯主之。" },
+      { id: 42, cat: "陽明", type: "A1", q: "下列哪項不是陽明下法禁例？", opts: ["嘔多", "心下硬滿", "潮熱譫語腹滿痛", "面合色赤"], ans: 2, exp: "潮熱譫語腹滿痛為可下之實證。" },
+
+      // --- 少陽病 (11題) ---
+      { id: 43, cat: "少陽", type: "A1", q: "少陽病提綱原文（第263條）是：", opts: ["口苦，咽乾，目眩也", "往來寒熱，胸脅苦滿", "胃家實是也", "脈浮，頭項強痛而惡寒"], ans: 0, exp: "第263條少陽提綱：口苦，咽乾，目眩也。" },
+      { id: 44, cat: "少陽", type: "A1", q: "少陽病欲解時為：", opts: ["巳至未上", "申至戌上", "寅至辰上", "子至寅上"], ans: 2, exp: "少陽欲解時為寅至辰上（03:00–09:00）。" },
+      { id: 45, cat: "少陽", type: "A1", q: "少陽病治療的「三禁」是指：", opts: ["禁汗、禁吐、禁下", "禁汗、禁溫、禁清", "禁補、禁消、禁下", "禁吐、禁和、禁清"], ans: 0, exp: "少陽邪在半表半裡，禁汗、吐、下，惟宜和解。" },
+      { id: 46, cat: "少陽", type: "A1", q: "「傷寒中風，有柴胡證，但見一證便是，不必悉具」，下列何者不在四大主證內？", opts: ["往來寒熱", "胸脅苦滿", "默默不欲飲食", "大便硬，潮熱"], ans: 3, exp: "四大主證為往來寒熱、胸脅苦滿、默默不欲飲食、心煩喜嘔。" },
+      { id: 47, cat: "少陽", type: "A2", q: "傷寒六七日，發熱微惡寒，支節煩疼，微嘔，心下支結。外證未去者，主方：", opts: ["小柴胡湯", "柴胡桂枝湯", "大柴胡湯", "桂枝湯"], ans: 1, exp: "少陽兼太陽表證未解，柴胡桂枝湯雙解表裡。" },
+      { id: 48, cat: "少陽", type: "A2", q: "患者往來寒熱，胸脅苦滿，嘔不止，鬱鬱微煩，心下痞硬。宜選：", opts: ["小柴胡湯", "大柴胡湯", "半夏瀉心湯", "柴胡加芒硝湯"], ans: 1, exp: "少陽兼陽明裡實，大柴胡湯和解少陽、內瀉熱結。" },
+      { id: 49, cat: "少陽", type: "A2", q: "胸脅滿微結，小便不利，渴而不嘔，但頭汗出，往來寒熱，心煩者，主方：", opts: ["柴胡桂枝乾薑湯", "柴胡加龍骨牡蠣湯", "大柴胡湯", "五苓散"], ans: 0, exp: "少陽邪鬱兼水飲內停，柴胡桂枝乾薑湯。" },
+      { id: 50, cat: "少陽", type: "A2", q: "傷寒八九日，下之，胸滿煩驚，小便不利，譫語，一身盡重，不可轉側者，宜用：", opts: ["柴胡桂枝乾薑湯", "柴胡加龍骨牡蠣湯", "桂枝去芍藥加蜀漆牡蠣龍骨救逆湯", "大承氣湯"], ans: 1, exp: "此為少陽兼表裡三焦彌漫、神志不寧之柴胡加龍骨牡蠣湯證。" },
+      { id: 51, cat: "少陽", type: "A1", q: "太陽與少陽合病，自下利者，與：", opts: ["葛根湯", "葛根芩連湯", "黃芩湯", "白頭翁湯"], ans: 2, exp: "第172條：太陽與少陽合病，自下利者，與黃芩湯。" },
+      { id: 52, cat: "少陽", type: "A2", q: "婦人中風，發熱惡寒，經水適來，晝日明瞭，暮則譫語，如見鬼狀。此為：", opts: ["陽明腑實證", "熱入血室", "太陽蓄血證", "臟結"], ans: 1, exp: "熱入血室，治宜無犯胃氣及上二焦，或刺期門、或用小柴胡湯。" },
+      { id: 53, cat: "少陽", type: "A1", q: "與「純陰結」鑑別，屬少陽「陽微結」的特點是：", opts: ["手足冷，脈沉細", "微惡寒，手足溫，可小柴胡湯", "但欲寐，下利清穀", "腹滿痛不可近"], ans: 1, exp: "陽微結可與小柴胡湯，純陰結屬裡寒無熱。" },
+
+      // --- 太陰病 (7題) ---
+      { id: 54, cat: "太陰", type: "A1", q: "太陰病提綱（第273條）包括：", opts: ["腹滿而吐，食不下，自利益甚，時腹自痛", "口苦咽乾目眩", "脈微細但欲寐", "消渴氣上撞心"], ans: 0, exp: "第273條明言太陰提綱為脾陽虛衰、寒濕內盛之症。" },
+      { id: 55, cat: "太陰", type: "A1", q: "太陰病欲解時為：", opts: ["寅至辰上", "巳至未上", "申至戌上", "亥至丑上"], ans: 3, exp: "太陰欲解時為亥至丑上（21:00–03:00）。" },
+      { id: 56, cat: "太陰", type: "A1", q: "「自利不渴者，屬太陰，以其臟有寒故也，當溫之，宜服____。」", opts: ["桂枝湯", "理中湯", "四逆輩", "五苓散"], ans: 2, exp: "第277條原文「宜服四逆輩」。" },
+      { id: 57, cat: "太陰", type: "A1", q: "太陰病，脈浮者，可發汗，宜：", opts: ["麻黃湯", "桂枝湯", "小柴胡湯", "葛根湯"], ans: 1, exp: "太陰兼表證，用桂枝湯調和營衛，兼顧脾胃。" },
+      { id: 58, cat: "太陰", type: "A2", q: "本太陽病，醫反下之，因爾腹滿時痛者，屬太陰也，宜：", opts: ["桂枝湯", "桂枝加芍藥湯", "桂枝加大黃湯", "小承氣湯"], ans: 1, exp: "腹滿時痛（脾絡不和）用桂枝加芍藥湯。" },
+      { id: 59, cat: "太陰", type: "A1", q: "桂枝加大黃湯證的特徵是：", opts: ["腹滿時痛", "大實痛", "痛不可近", "下利清穀"], ans: 1, exp: "大實痛者，桂枝加大黃湯主之。" },
+      { id: 60, cat: "太陰", type: "A1", q: "《傷寒論》中「脾家實」的意義是：", opts: ["陽明燥熱內結", "脾陽恢復，腐穢當去，自愈之機", "濕熱發黃", "脾氣壅滯"], ans: 1, exp: "脾家實與胃家實意義相反，指脾陽來復。" },
+
+      // --- 少陰病 (11題) ---
+      { id: 61, cat: "少陰", type: "A1", q: "少陰病提綱（第281條）是：", opts: ["脈微細，但欲寐也", "胃家實是也", "腹滿而吐", "消渴氣上撞心"], ans: 0, exp: "心腎陽虛，神氣衰微，脈微細但欲寐。" },
+      { id: 62, cat: "少陰", type: "A1", q: "少陰病欲解時為：", opts: ["亥至丑上", "子至寅上", "丑至卯上", "寅至辰上"], ans: 1, exp: "少陰欲解時為子至寅上（23:00–05:00）。" },
+      { id: 63, cat: "少陰", type: "A2", q: "少陰病，下利清穀，裡寒外熱，手足厥逆，脈微欲絕，身反不惡寒，其人面色赤。宜用：", opts: ["四逆湯", "通脈四逆湯", "白通湯", "四逆散"], ans: 1, exp: "此為陰盛格陽，重用乾薑，通脈四逆湯主之。" },
+      { id: 64, cat: "少陰", type: "A1", q: "白通加豬膽汁湯中加入人尿、豬膽汁的意義是：", opts: ["滋陰潤燥", "反佐從治，防陰寒格拒嘔吐", "清熱瀉火", "行氣止痛"], ans: 1, exp: "苦寒之品引熱藥入陰分，防格拒不納藥。" },
+      { id: 65, cat: "少陰", type: "A2", q: "少陰病，得之一二日，口中和，其背惡寒者，當灸之，並與何方？", opts: ["四逆湯", "附子湯", "真武湯", "麻黃附子細辛湯"], ans: 1, exp: "陽虛寒濕凝滯，附子湯主之。" },
+      { id: 66, cat: "少陰", type: "A1", q: "真武湯與附子湯藥物組成上唯一不同之處在於：", opts: ["真武有乾薑、附子有生薑", "真武有生薑、附子有人參", "真武有茯苓、附子無茯苓", "真武有芍藥、附子無芍藥"], ans: 1, exp: "真武湯重溫陽利水（含生薑）；附子湯重溫陽益氣（含人參）。" },
+      { id: 67, cat: "少陰", type: "A2", q: "少陰病，得之二三日以上，心中煩，不得臥者，主方：", opts: ["梔子豉湯", "黃連阿膠湯", "豬苓湯", "酸棗仁湯"], ans: 1, exp: "心腎不交、陰虛火旺，黃連阿膠湯滋陰降火。" },
+      { id: 68, cat: "少陰", type: "A1", q: "少陰病始得之，反發熱，脈沉者，宜選用：", opts: ["麻黃湯", "麻黃附子細辛湯", "麻黃附子甘草湯", "桂枝湯"], ans: 1, exp: "溫經發汗，用麻黃附子細辛湯。" },
+      { id: 69, cat: "少陰", type: "A1", q: "四逆散證的病機是：", opts: ["心腎陽虛", "陽鬱氣滯，不達四末", "血虛寒凝", "陰虛火旺"], ans: 1, exp: "四逆散為疏肝理脾、透解鬱熱之方。" },
+      { id: 70, cat: "少陰", type: "A1", q: "以下哪項不屬於「少陰三急下」？", opts: ["口燥咽乾", "自利清水色純青，心下必痛", "腹脹不大便", "下利清穀，脈微細"], ans: 3, exp: "下利清穀屬少陰寒化證，當用四逆湯。" },
+      { id: 71, cat: "少陰", type: "A1", q: "少陰咽痛方中，治「咽中傷，生瘡，不能語言，聲不出」者為：", opts: ["甘草湯", "桔梗湯", "苦酒湯", "豬膚湯"], ans: 2, exp: "苦酒湯（半夏、雞子白、苦酒）治少陰咽痛生瘡失音。" },
+
+      // --- 厥陰與霍亂勞復 (14題) ---
+      { id: 72, cat: "厥陰與霍亂", type: "A1", q: "厥陰病提綱（第326條）包括：", opts: ["消渴，氣上撞心，心中疼熱，飢而不欲食，食則吐蚘", "口苦咽乾目眩", "腹滿而吐", "脈微細但欲寐"], ans: 0, exp: "第326條寒熱錯雜、上熱下寒之象。" },
+      { id: 73, cat: "厥陰與霍亂", type: "A1", q: "厥陰病欲解時為：", opts: ["亥至丑上", "子至寅上", "丑至卯上", "寅至辰上"], ans: 2, exp: "厥陰欲解時為丑至卯上（01:00–07:00）。" },
+      { id: 74, cat: "厥陰與霍亂", type: "A1", q: "烏梅丸的主治證是：", opts: ["臟厥", "蚘厥與久利", "熱厥", "痰厥"], ans: 1, exp: "烏梅丸酸苦辛並用，安蚘止痛，治蚘厥及寒熱錯雜之久利。" },
+      { id: 75, cat: "厥陰與霍亂", type: "A2", q: "傷寒本自寒下，醫復吐下之，寒格更逆吐下，若食入口即吐。宜用：", opts: ["半夏瀉心湯", "乾薑黃芩黃連人參湯", "吳茱萸湯", "理中湯"], ans: 1, exp: "上熱格拒，下有虛寒，乾薑黃芩黃連人參湯主之。" },
+      { id: 76, cat: "厥陰與霍亂", type: "A2", q: "患者手足厥寒，脈細欲絕者，最宜選用：", opts: ["四逆湯", "四逆散", "當歸四逆湯", "通脈四逆湯"], ans: 2, exp: "血虛寒凝經脈，當歸四逆湯養血通脈、溫經散寒。" },
+      { id: 77, cat: "厥陰與霍亂", type: "A1", q: "若當歸四逆湯證兼見「其人內有久寒者」，當加：", opts: ["乾薑、附子", "吳茱萸、生薑（及清酒）", "人參、炙甘草", "桂枝、大棗"], ans: 1, exp: "當歸四逆加吳茱萸生薑湯溫中散久寒。" },
+      { id: 78, cat: "厥陰與霍亂", type: "A2", q: "乾嘔，吐涎沫，頭痛者，屬厥陰肝寒濁陰上逆，主方為：", opts: ["苓桂術甘湯", "小青龍湯", "吳茱萸湯", "桂枝湯"], ans: 2, exp: "吳茱萸湯暖肝胃、降濁陰、止嘔頭痛。" },
+      { id: 79, cat: "厥陰與霍亂", type: "A1", q: "「熱利下重者」，宜選用下列何方？", opts: ["葛根芩連湯", "白頭翁湯", "桃花湯", "黃芩湯"], ans: 1, exp: "肝經濕熱下迫大腸，白頭翁湯清熱解毒、涼肝止利。" },
+      { id: 80, cat: "厥陰與霍亂", type: "A1", q: "在厥陰病厥熱勝復的轉歸判斷中，預示「陽復病退」的是：", opts: ["厥多熱少", "熱多厥少", "厥而不熱", "但厥無熱"], ans: 1, exp: "熱多厥少，陽氣來復，病將退。" },
+      { id: 81, cat: "厥陰與霍亂", type: "A1", q: "下列關於「除中」的描述，正確的是：", opts: ["腹中冷而不能食", "本不能食而反暴能食，為胃氣將絕之危候", "大病差後喜唾", "下利日數十行"], ans: 1, exp: "除中者必死，是胃氣將絕之迴光返照。" },
+      { id: 82, cat: "厥陰與霍亂", type: "A1", q: "霍亂證中，區別五苓散與理中丸的關鍵在於：", opts: ["有無嘔吐", "熱多欲飲水 vs 寒多不用水", "有無頭痛", "有無惡寒"], ans: 1, exp: "熱多欲飲水→五苓散；寒多不用水→理中丸。" },
+      { id: 83, cat: "厥陰與霍亂", type: "A1", q: "「大病差後勞復者」，主方為：", opts: ["枳實梔子豉湯", "小柴胡湯", "竹葉石膏湯", "理中丸"], ans: 0, exp: "第393條：大病差後勞復者，枳實梔子豉湯主之。" },
+      { id: 84, cat: "厥陰與霍亂", type: "A1", q: "大病差後，從腰以下有水氣者，主方：", opts: ["五苓散", "牡蠣澤瀉散", "真武湯", "十棗湯"], ans: 1, exp: "第395條：從腰以下有水氣者，牡蠣澤瀉散主之。" },
+      { id: 85, cat: "厥陰與霍亂", type: "A1", q: "「傷寒解後，虛羸少氣，氣逆欲吐」，宜用：", opts: ["麥門冬湯", "竹葉石膏湯", "白虎加人參湯", "理中丸"], ans: 1, exp: "第397條：竹葉石膏湯清熱生津、益氣和胃。" }
+    ];
+
+    // =========================================================================
+    // 6 CLINICAL CASE & DIFFERENTIATION DRILLS
+    // =========================================================================
+    const CASES = [
+      {
+        id: 1,
+        title: "病案一：太陽中風 vs 傷寒 vs 溫病與兼證辨治",
+        tag: "太陽表證",
+        prompt: "張某，男，24歲。受涼後發熱惡風，汗出，鼻鳴乾嘔，項背強几几，脈浮緩。另有王某，發熱惡寒，無汗而喘，頭痛身痛，脈浮緊；李某，發熱而渴，不惡寒，舌紅苔薄黃。請分別判斷三者證型並立法處方。",
+        answer: "<strong>1. 張某：太陽中風兼經輸不利</strong> → 桂枝加葛根湯（解肌發表、升津舒筋）。<br><strong>2. 王某：太陽傷寒表實證</strong> → 麻黃湯（發汗解表、宣肺平喘）。<br><strong>3. 李某：溫病（第6條）</strong> → 辛涼解表（如銀翹散類），嚴禁辛溫發汗（麻黃、桂枝）。"
+      },
+      {
+        id: 2,
+        title: "病案二：太陽蓄血 vs 陽明蓄血鑑別",
+        tag: "蓄血鑑別",
+        prompt: "甲患太陽表證不解，現發熱、少腹硬滿，小便自利，其人發狂，脈沉結。乙患陽明病，大便色黑而易解，無發狂，但喜忘，少腹微滿。請鑑別兩者病位與治方。",
+        answer: "<strong>甲：太陽蓄血重證</strong> — 瘀熱互結於下焦膀胱，少腹硬滿、其人發狂、小便自利。治宜 <strong>抵當湯</strong>（水蛭、虻蟲、桃仁、大黃）破血逐瘀。<br><strong>乙：陽明蓄血證</strong> — 瘀熱內結於胃腸血分，「其人喜忘」，屎雖硬大便反易，色黑。治宜 <strong>抵當湯</strong>。鑑別關鍵在於有無神志「如狂/發狂」與「少腹急結/硬滿」。"
+      },
+      {
+        id: 3,
+        title: "病案三：結胸證 vs 痞證（三瀉心湯）",
+        tag: "胸腹鑑別",
+        prompt: "患者誤下後，出現「心下痞」，但按之濡而不痛。伴見乾噫食臭，腹中雷鳴，下利不止，脅下有水氣。請問此證屬結胸還是痞證？當用哪一首瀉心湯？",
+        answer: "<strong>證屬：痞證（寒熱錯雜兼水飲食滯）</strong>。與結胸之鑑別在於：結胸「硬滿而痛不可近（大結胸）或按之則痛（小結胸）」；痞證「滿而不痛，按之濡」。<br><strong>治方：生薑瀉心湯</strong>。因見「乾噫食臭、脅下有水氣、腹中雷鳴下利」，為水飲食滯中焦，重用生薑散水氣、和胃止嘔。"
+      },
+      {
+        id: 4,
+        title: "病案四：陽明與少陰「三急下」鑑別",
+        tag: "急下存陰",
+        prompt: "兩位重症患者皆擬用「大承氣湯」急下。甲見陽明發熱汗多；乙見少陰下利清水，色純青，心下必痛，口乾燥。試比較陽明與少陰三急下之病機與意義。",
+        answer: "<strong>共同點：</strong>均為燥熱熾盛、陰液垂絕之危證，治均用 <strong>大承氣湯急下存陰</strong>。<br><strong>陽明三急下 (252-254)：</strong>①目中不了了睛不和；②發熱汗多；③發汗不解腹滿痛。重在邪熱亢盛劫津。<br><strong>少陰三急下 (320-322)：</strong>①口燥咽乾；②自利清水色純青（熱結旁流），心下必痛；③腹脹不大便。重在陽明燥熱下移劫奪少陰腎陰，屬土實水竭。"
+      },
+      {
+        id: 5,
+        title: "病案五：少陰四逆類方鑑別",
+        tag: "回陽救逆",
+        prompt: "少陰寒化證患者，下利清穀，四肢厥逆，脈微欲絕，身反不惡寒，其人面色赤。初予四逆湯未效，且服藥後出現乾嘔、煩躁、利不止。請分析其病機變化及應轉用之方劑。",
+        answer: "<strong>1. 初期（身反不惡寒，面色赤）：</strong>屬陰盛格陽，宜改用 <strong>通脈四逆湯</strong>（重用乾薑，通陽破陰，引陽入陰）。<br><strong>2. 後期（服藥後乾嘔煩躁、格拒不納藥）：</strong>屬陰寒極盛，格拒熱藥於外。宜轉用 <strong>白通加豬膽汁湯</strong>，在溫熱藥中佐以人尿、豬膽汁鹹寒之品「反佐從治」，消其格拒。"
+      },
+      {
+        id: 6,
+        title: "病案六：臟厥 vs 蚘厥與「除中」辨析",
+        tag: "厥陰疑難",
+        prompt: "甲見厥冷無休止，躁無暫安時，脈微細；乙見厥冷與溫熱更替，時煩時止，得食而嘔，常自吐蚘。另丙原本不能食，今反突然索食且食量暴增。請辨別三者病機、方藥與預後。",
+        answer: "<strong>甲：臟厥</strong> — 真陽極衰，預後險惡（可予四逆湯輩救急）。<br><strong>乙：蚘厥</strong> — 寒熱錯雜，蛔蟲上擾。主方 <strong>烏梅丸</strong>（酸苦辛並用，清上溫下，安蚘止痛）。<br><strong>丙：除中</strong> — 原為裡寒不能食，反驟然能食，為「胃氣將絕、殘陽外脫」之迴光返照，屬危重死候。"
+      }
+    ];
+
+    // =========================================================================
+    // HELPERS: HIGHLIGHT & DASHBOARD
+    // =========================================================================
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    function highlightText(text, query) {
+      if (!query) return text;
+      const re = new RegExp(`(${escapeRegExp(query)})`, "gi");
+      return text.replace(re, `<mark class="hl">$1</mark>`);
+    }
+
+    function updateDashboard() {
+      const totalCards = FLASHCARDS.length;
+      const masteredCount = state.masteredCards.length;
+      const cardPct = Math.round((masteredCount / totalCards) * 100);
+      document.getElementById("statCardCount").textContent = `${masteredCount} / ${totalCards}`;
+      document.getElementById("statCardPct").textContent = `${cardPct}%`;
+      document.getElementById("barCard").style.width = `${cardPct}%`;
+
+      const totalQ = QUESTIONS.length;
+      const answeredIds = Object.keys(state.quizAnswers);
+      const doneCount = answeredIds.length;
+      const donePct = Math.round((doneCount / totalQ) * 100);
+      document.getElementById("statDoneCount").textContent = `${doneCount} / ${totalQ}`;
+      document.getElementById("statDonePct").textContent = `${donePct}%`;
+      document.getElementById("barDone").style.width = `${donePct}%`;
+
+      let correctCount = 0;
+      answeredIds.forEach(idStr => {
+        const q = QUESTIONS.find(item => item.id === Number(idStr));
+        if (q && state.quizAnswers[idStr] === q.ans) correctCount++;
+      });
+      const acc = doneCount > 0 ? Math.round((correctCount / doneCount) * 100) : null;
+      document.getElementById("statAccuracy").textContent = acc !== null ? `${acc}%` : "--";
+      document.getElementById("barAcc").style.width = acc !== null ? `${acc}%` : "0%";
+
+      const wrongCount = state.wrongIds.length;
+      document.getElementById("statWrongCount").textContent = wrongCount;
+      document.getElementById("barWrong").style.width = `${Math.min(100, Math.round((wrongCount / totalQ) * 100))}%`;
+    }
+
+    // =========================================================================
+    // TAB 1: KNOWLEDGE BASE RENDERING
+    // =========================================================================
+    function renderKB(query = "") {
+      const q = query.trim().toLowerCase();
+      const container = document.getElementById("kbContainer");
+      let html = "";
+      let totalMatches = 0;
+
+      KB_CHAPTERS.forEach(ch => {
+        const matchedSections = [];
+        ch.sections.forEach(sec => {
+          const rows = sec.rows.filter(r => {
+            if (!q) return true;
+            return r.join(" ").toLowerCase().includes(q) || sec.subtitle.toLowerCase().includes(q) || ch.title.toLowerCase().includes(q);
+          });
+          if (rows.length > 0) {
+            matchedSections.push({ ...sec, rows });
+            totalMatches += rows.length;
+          }
+        });
+
+        if (matchedSections.length === 0) return;
+
+        const isOpen = q ? true : ch.openDefault;
+        html += `<article class="chapter-card ${isOpen ? "open" : ""}" data-ch="${ch.id}">
+          <button class="chapter-header" type="button">
+            <div class="chapter-title-wrap">
+              <span class="chapter-tag ${ch.tagClass}">${ch.tag}</span>
+              <span class="chapter-title">${highlightText(ch.title, query.trim())}</span>
+            </div>
+            <span class="chapter-chevron">▼</span>
+          </button>
+          <div class="chapter-body">`;
+
+        matchedSections.forEach(sec => {
+          html += `<div class="kb-subtitle">${highlightText(sec.subtitle, query.trim())}</div>
+            <div class="table-wrap"><table class="kb-table"><thead><tr>`;
+          sec.headers.forEach(h => { html += `<th>${h}</th>`; });
+          html += `</tr></thead><tbody>`;
+          sec.rows.forEach(row => {
+            html += `<tr>`;
+            row.forEach((cell, idx) => {
+              const cls = idx === 0 ? "key-term" : "";
+              html += `<td class="${cls}">${highlightText(cell, query.trim())}</td>`;
+            });
+            html += `</tr>`;
+          });
+          html += `</tbody></table></div>`;
+        });
+
+        html += `</div></article>`;
+      });
+
+      if (!html) {
+        html = `<div class="empty-state">找不到符合「<strong>${query.trim()}</strong>」的知識條目，請嘗試其他關鍵字（如：桂枝、承氣、小柴胡、欲解時）。</div>`;
+      }
+      container.innerHTML = html;
+
+      container.querySelectorAll(".chapter-header").forEach(btn => {
+        btn.addEventListener("click", () => {
+          btn.closest(".chapter-card").classList.toggle("open");
+        });
+      });
+
+      const status = document.getElementById("kbStatusText");
+      if (q) {
+        status.textContent = `搜尋「${query.trim()}」共找到 ${totalMatches} 筆符合條目。`;
+      } else {
+        status.textContent = "點擊各章節標題展開或收合表格；使用上方搜尋欄可即時跨章節檢索並高亮關鍵字。";
+      }
+    }
+
+    // =========================================================================
+    // TAB 2: FLASHCARDS LOGIC
+    // =========================================================================
+    const FC_CHAPTERS = ["全部", "總論", "太陽", "陽明", "少陽", "太陰", "少陰", "厥陰", "霍亂勞復"];
+    let fcFilterCat = "全部";
+    let fcFilterStatus = "all";
+    let fcList = [...FLASHCARDS];
+    let fcIndex = 0;
+
+    function buildFcFilters() {
+      const wrap = document.getElementById("fcChapterFilters");
+      wrap.innerHTML = FC_CHAPTERS.map(c =>
+        `<button class="filter-pill ${c === fcFilterCat ? "active" : ""}" data-cat="${c}">${c}</button>`
+      ).join("");
+      wrap.querySelectorAll(".filter-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          fcFilterCat = btn.dataset.cat;
+          wrap.querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          applyFcFilters();
+        });
+      });
+
+      document.getElementById("fcStatusFilters").querySelectorAll(".filter-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          fcFilterStatus = btn.dataset.status;
+          document.getElementById("fcStatusFilters").querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          applyFcFilters();
+        });
+      });
+    }
+
+    function applyFcFilters() {
+      fcList = FLASHCARDS.filter(card => {
+        const catOk = fcFilterCat === "全部" || card.cat === fcFilterCat;
+        const isM = state.masteredCards.includes(card.id);
+        const statusOk = fcFilterStatus === "all" || (fcFilterStatus === "mastered" ? isM : !isM);
+        return catOk && statusOk;
+      });
+      fcIndex = 0;
+      renderCurrentCard();
+    }
+
+    function renderCurrentCard() {
+      const empty = document.getElementById("fcEmpty");
+      const area = document.getElementById("fcArea");
+      const inner = document.getElementById("fcInner");
+      inner.classList.remove("flipped");
+
+      if (fcList.length === 0) {
+        empty.style.display = "block";
+        area.style.display = "none";
+        document.getElementById("fcIndexLabel").textContent = "0 / 0";
+        return;
+      }
+
+      empty.style.display = "none";
+      area.style.display = "block";
+
+      const card = fcList[fcIndex];
+      const isM = state.masteredCards.includes(card.id);
+      document.getElementById("fcIndexLabel").textContent = `${fcIndex + 1} / ${fcList.length}`;
+      document.getElementById("fcCat").textContent = card.cat;
+      document.getElementById("fcCatBack").textContent = `${card.cat} · 答案解析`;
+      document.getElementById("fcFront").textContent = card.q;
+      document.getElementById("fcBack").innerHTML = card.a.replace(/\n/g, "<br>");
+
+      const badge = document.getElementById("fcMasteredBadge");
+      const btnM = document.getElementById("btnFcMaster");
+      if (isM) {
+        badge.classList.add("show");
+        btnM.classList.add("is-mastered");
+        btnM.textContent = "✓ 已掌握（點擊取消）";
+      } else {
+        badge.classList.remove("show");
+        btnM.classList.remove("is-mastered");
+        btnM.textContent = "✓ 標記已掌握";
+      }
+    }
+
+    // =========================================================================
+    // TAB 3: QUIZ LOGIC
+    // =========================================================================
+    const QUIZ_CATS = ["全部題目", "總論與太陽", "陽明", "少陽", "太陰", "少陰", "厥陰與霍亂", "錯題本"];
+    let quizCat = "全部題目";
+    let isMockMode = false;
+    let mockList = [];
+
+    function buildQuizFilters() {
+      const wrap = document.getElementById("quizCatFilters");
+      wrap.innerHTML = QUIZ_CATS.map(c =>
+        `<button class="filter-pill ${c === "錯題本" ? "wrong-pill" : ""} ${c === quizCat ? "active" : ""}" data-cat="${c}">${c}${c === "錯題本" ? ` (${state.wrongIds.length})` : ""}</button>`
+      ).join("");
+      wrap.querySelectorAll(".filter-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          isMockMode = false;
+          document.getElementById("mockBanner").classList.remove("show");
+          quizCat = btn.dataset.cat;
+          buildQuizFilters();
+          renderQuiz();
+        });
+      });
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById("quizContainer");
+      let list = [];
+
+      if (isMockMode) {
+        list = mockList;
+      } else if (quizCat === "全部題目") {
+        list = QUESTIONS;
+      } else if (quizCat === "錯題本") {
+        list = QUESTIONS.filter(q => state.wrongIds.includes(q.id));
+      } else {
+        list = QUESTIONS.filter(q => q.cat === quizCat);
+      }
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="empty-state">${quizCat === "錯題本" ? "🎉 太棒了！目前錯題本是空的，繼續保持！" : "目前沒有符合條件的題目。"}</div>`;
+        return;
+      }
+
+      const letters = ["A", "B", "C", "D"];
+      container.innerHTML = list.map((q, idx) => {
+        const userAns = state.quizAnswers[q.id];
+        const hasAnswered = userAns !== undefined;
+        const isCorrect = hasAnswered && userAns === q.ans;
+
+        const optsHtml = q.opts.map((opt, oi) => {
+          let cls = "opt-btn";
+          if (hasAnswered) {
+            if (oi === q.ans) cls += " correct";
+            else if (oi === userAns && userAns !== q.ans) cls += " wrong";
+          }
+          return `<button class="${cls}" data-qid="${q.id}" data-oi="${oi}" ${hasAnswered ? "disabled" : ""}>
+            <span class="opt-letter">${letters[oi]}.</span>
+            <span>${opt}</span>
+          </button>`;
+        }).join("");
+
+        return `<article class="quiz-card" id="qcard-${q.id}">
+          <div class="q-header">
+            <div class="q-badge-group">
+              <span class="q-num">第 ${isMockMode ? idx + 1 : q.id} 題</span>
+              <span class="q-type">${q.type}</span>
+              <span class="q-cat">${q.cat}</span>
+            </div>
+            ${state.wrongIds.includes(q.id) ? `<span style="font-size:0.75rem;color:var(--accent);font-weight:700;">● 錯題本</span>` : ""}
+          </div>
+          <div class="q-stem">${q.q}</div>
+          <div class="q-options">${optsHtml}</div>
+          <div class="q-exp ${hasAnswered ? "show " + (isCorrect ? "is-correct" : "is-wrong") : ""}" id="qexp-${q.id}">
+            <strong>${isCorrect ? "✓ 回答正確！" : `✕ 答錯了，正確答案是 ${letters[q.ans]}`}</strong><br>
+            解析：${q.exp}
+          </div>
+        </article>`;
+      }).join("");
+
+      container.querySelectorAll(".opt-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qId = Number(btn.dataset.qid);
+          const oi = Number(btn.dataset.oi);
+          const q = QUESTIONS.find(item => item.id === qId);
+          if (!q) return;
+
+          state.quizAnswers[qId] = oi;
+          if (oi === q.ans) {
+            state.wrongIds = state.wrongIds.filter(id => id !== qId);
+          } else {
+            if (!state.wrongIds.includes(qId)) state.wrongIds.push(qId);
+          }
+          saveState();
+          updateDashboard();
+          buildQuizFilters();
+          renderQuiz();
+        });
+      });
+    }
+
+    // =========================================================================
+    // TAB 4: CASES RENDERING
+    // =========================================================================
+    function renderCases() {
+      const container = document.getElementById("casesContainer");
+      container.innerHTML = CASES.map(c => `
+        <article class="case-card">
+          <div class="case-header">
+            <h3 class="case-title">${c.title}</h3>
+            <span class="chapter-tag">${c.tag}</span>
+          </div>
+          <div class="case-prompt">${c.prompt}</div>
+          <button class="btn-primary btn-toggle-case" type="button">展開標準辨證與解析</button>
+          <div class="case-answer">${c.answer}</div>
+        </article>
+      `).join("");
+
+      container.querySelectorAll(".btn-toggle-case").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const ans = btn.nextElementSibling;
+          const shown = ans.classList.toggle("show");
+          btn.textContent = shown ? "收合標準辨證與解析" : "展開標準辨證與解析";
+        });
+      });
+    }
+
+    // =========================================================================
+    // INIT & EVENTS
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      updateDashboard();
+      renderKB();
+      buildFcFilters();
+      applyFcFilters();
+      buildQuizFilters();
+      renderQuiz();
+      renderCases();
+
+      // Main Tab switching
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.tab;
+          document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+          document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById(`tab-${target}`).classList.add("active");
+        });
+      });
+
+      // Global Search
+      const searchInput = document.getElementById("globalSearch");
+      const clearBtn = document.getElementById("clearSearchBtn");
+      searchInput.addEventListener("input", () => {
+        const val = searchInput.value;
+        clearBtn.classList.toggle("visible", val.length > 0);
+        // Auto switch to KB tab when searching
+        if (val.trim().length > 0) {
+          document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+          document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+          document.querySelector('.tab-btn[data-tab="kb"]').classList.add("active");
+          document.getElementById("tab-kb").classList.add("active");
+        }
+        renderKB(val);
+      });
+      clearBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        clearBtn.classList.remove("visible");
+        renderKB("");
+      });
+
+      // KB expand/collapse all
+      document.getElementById("btnExpandAll").addEventListener("click", () => {
+        document.querySelectorAll(".chapter-card").forEach(c => c.classList.add("open"));
+      });
+      document.getElementById("btnCollapseAll").addEventListener("click", () => {
+        document.querySelectorAll(".chapter-card").forEach(c => c.classList.remove("open"));
+      });
+
+      // Flashcard events
+      document.getElementById("fcStage").addEventListener("click", () => {
+        document.getElementById("fcInner").classList.toggle("flipped");
+      });
+      document.getElementById("btnFcPrev").addEventListener("click", () => {
+        if (fcList.length === 0) return;
+        fcIndex = (fcIndex - 1 + fcList.length) % fcList.length;
+        renderCurrentCard();
+      });
+      document.getElementById("btnFcNext").addEventListener("click", () => {
+        if (fcList.length === 0) return;
+        fcIndex = (fcIndex + 1) % fcList.length;
+        renderCurrentCard();
+      });
+      document.getElementById("btnFcShuffle").addEventListener("click", () => {
+        for (let i = fcList.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [fcList[i], fcList[j]] = [fcList[j], fcList[i]];
+        }
+        fcIndex = 0;
+        renderCurrentCard();
+        showToast("已隨機洗牌閃卡順序");
+      });
+      document.getElementById("btnFcMaster").addEventListener("click", () => {
+        if (fcList.length === 0) return;
+        const card = fcList[fcIndex];
+        const idx = state.masteredCards.indexOf(card.id);
+        if (idx >= 0) {
+          state.masteredCards.splice(idx, 1);
+          showToast("已取消掌握標記");
+        } else {
+          state.masteredCards.push(card.id);
+          showToast("已標記為已掌握！");
+        }
+        saveState();
+        updateDashboard();
+        renderCurrentCard();
+      });
+
+      // Quiz mode events
+      document.getElementById("btnModeSequential").addEventListener("click", () => {
+        isMockMode = false;
+        document.getElementById("mockBanner").classList.remove("show");
+        renderQuiz();
+      });
+      document.getElementById("btnModeMock").addEventListener("click", () => {
+        isMockMode = true;
+        const shuffled = [...QUESTIONS].sort(() => Math.random() - 0.5);
+        mockList = shuffled.slice(0, 20);
+        document.getElementById("mockBanner").classList.add("show");
+        renderQuiz();
+        showToast("已隨機抽取 20 題模擬測驗！");
+      });
+      document.getElementById("btnExitMock").addEventListener("click", () => {
+        isMockMode = false;
+        document.getElementById("mockBanner").classList.remove("show");
+        renderQuiz();
+      });
+      document.getElementById("btnResetQuiz").addEventListener("click", () => {
+        state.quizAnswers = {};
+        state.wrongIds = [];
+        saveState();
+        updateDashboard();
+        buildQuizFilters();
+        renderQuiz();
+        showToast("已重置全部作答紀錄與錯題本");
+      });
+
+      // Cases toggle all
+      let casesAllOpen = false;
+      document.getElementById("btnToggleAllCases").addEventListener("click", () => {
+        casesAllOpen = !casesAllOpen;
+        document.querySelectorAll(".case-answer").forEach(el => el.classList.toggle("show", casesAllOpen));
+        document.querySelectorAll(".btn-toggle-case").forEach(btn => {
+          btn.textContent = casesAllOpen ? "收合標準辨證與解析" : "展開標準辨證與解析";
+        });
+      });
+    });
+  </script>
+</body>
+</html>

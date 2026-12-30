@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>中醫學系多科整合複習平台</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F7F6F2',
+            card: '#FFFFFF',
+            indigoDark: '#23395B',
+            indigoLight: '#3B5984',
+            sage: '#5E8C75',
+            sageLight: '#E8F0EC',
+            sageDark: '#446B57',
+            borderSoft: '#E2E0D8',
+            textMain: '#2A2D34',
+            textMuted: '#636872',
+            warnBg: '#FDF2F2',
+            warnText: '#9B2C2C',
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F7F6F2;
+      color: #2A2D34;
+      font-family: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* 隱藏捲軸但保留滑動功能 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* 遮蔽效果樣式 */
+    .mask-blur {
+      background-color: #E2E0D8;
+      color: transparent;
+      border-radius: 0.375rem;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.2s ease;
+      position: relative;
+      display: inline-block;
+      padding: 0 0.25rem;
+    }
+    .mask-blur::after {
+      content: '點擊顯示';
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      color: #636872;
+      font-weight: 500;
+    }
+    .mask-blur.revealed {
+      background-color: #E8F0EC;
+      color: #23395B;
+    }
+    .mask-blur.revealed::after {
+      display: none;
+    }
+    /* 閃卡翻轉效果 */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.45s cubic-bezier(0.4, 0.2, 0.2, 1);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+  </style>
+</head>
+<body class="pb-24 md:pb-12">
+
+  <!-- 頂部導覽列 -->
+  <header class="sticky top-0 z-30 bg-indigoDark text-white shadow-md">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-sage flex items-center justify-center shrink-0 font-bold text-white shadow-inner">
+          中
+        </div>
+        <div class="truncate">
+          <h1 class="text-base md:text-lg font-bold tracking-wide truncate">中醫多科整合複習平台</h1>
+          <p class="text-[11px] text-slate-300 hidden sm:block">內科學（肺/心腦/脾胃）· 藥理學 · 傷寒論 · 內科病例 · 微生物學</p>
+        </div>
+      </div>
+
+      <!-- 進度與錯題本按鈕 -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-mistakes" onclick="openMistakesModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium transition cursor-pointer">
+          <span>錯題本</span>
+          <span id="mistake-count" class="bg-rose-500 text-white text-[10px] px-1.5 py-0.5 rounded-full font-bold">0</span>
+        </button>
+        <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sageDark text-xs font-medium">
+          <span>已掌握：</span>
+          <span id="progress-text">0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 電腦版頂部科目分頁列 -->
+    <nav class="hidden md:block bg-indigoLight/90 border-t border-white/10">
+      <div class="max-w-6xl mx-auto px-4 flex gap-1">
+        <button onclick="switchTab('internal')" class="tab-btn-desktop px-5 py-2.5 text-sm font-medium border-b-2 transition" data-tab="internal">中醫內科學</button>
+        <button onclick="switchTab('pharm')" class="tab-btn-desktop px-5 py-2.5 text-sm font-medium border-b-2 transition" data-tab="pharm">藥理學</button>
+        <button onclick="switchTab('shanghan')" class="tab-btn-desktop px-5 py-2.5 text-sm font-medium border-b-2 transition" data-tab="shanghan">傷寒論</button>
+        <button onclick="switchTab('cases')" class="tab-btn-desktop px-5 py-2.5 text-sm font-medium border-b-2 transition" data-tab="cases">內科病例分析</button>
+        <button onclick="switchTab('micro')" class="tab-btn-desktop px-5 py-2.5 text-sm font-medium border-b-2 transition" data-tab="micro">微生物學</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- 搜尋與控制列 -->
+  <section class="max-w-6xl mx-auto px-4 pt-4 pb-2">
+    <div class="bg-card rounded-2xl p-3 shadow-sm border border-borderSoft flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+      <div class="relative flex-1">
+        <svg class="w-4 h-4 text-textMuted absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"></path>
+        </svg>
+        <input type="text" id="search-input" oninput="handleSearch()" placeholder="搜尋病證、方劑、條文、藥名或病例關鍵字..."
+          class="w-full pl-9 pr-4 py-2 rounded-xl bg-paper border border-borderSoft text-sm focus:outline-none focus:ring-2 focus:ring-sage/50 transition">
+      </div>
+      <div class="flex items-center gap-2 justify-end">
+        <button id="toggle-mask-btn" onclick="toggleGlobalMask()" class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-sage text-sage hover:bg-sageLight transition flex items-center gap-1.5 whitespace-nowrap">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18"></path>
+          </svg>
+          <span id="mask-btn-label">開啟遮蔽自測</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 主內容區 -->
+  <main class="max-w-6xl mx-auto px-4 py-3">
+
+    <!-- ==================== 分頁 1：中醫內科學 ==================== -->
+    <section id="tab-internal" class="tab-content space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap gap-2" id="internal-filters">
+          <button onclick="filterInternal('全部')" class="filter-chip active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-indigoDark text-white shadow-sm transition">全部 (28)</button>
+          <button onclick="filterInternal('肺系病證')" class="filter-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-card text-textMain border border-borderSoft hover:bg-sageLight transition">肺系病證 (8)</button>
+          <button onclick="filterInternal('心腦系疾病')" class="filter-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-card text-textMain border border-borderSoft hover:bg-sageLight transition">心腦系疾病 (11)</button>
+          <button onclick="filterInternal('脾胃系疾病')" class="filter-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-card text-textMain border border-borderSoft hover:bg-sageLight transition">脾胃系疾病 (9)</button>
+        </div>
+        <span class="text-xs text-textMuted">範圍限定：肺系 / 心腦系 / 脾胃系</span>
+      </div>
+
+      <div id="internal-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ==================== 分頁 2：藥理學 ==================== -->
+    <section id="tab-pharm" class="tab-content hidden space-y-4">
+      <!-- 子分頁切換 -->
+      <div class="flex gap-2 border-b border-borderSoft pb-2 overflow-x-auto no-scrollbar">
+        <button onclick="switchPharmSub('quiz')" class="pharm-sub-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sage text-white whitespace-nowrap transition" data-sub="quiz">A. 選擇題測驗</button>
+        <button onclick="switchPharmSub('flashcards')" class="pharm-sub-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-card text-textMain border border-borderSoft whitespace-nowrap transition" data-sub="flashcards">B. 名詞解釋閃卡</button>
+        <button onclick="switchPharmSub('short')" class="pharm-sub-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-card text-textMain border border-borderSoft whitespace-nowrap transition" data-sub="short">C. 簡答題重點</button>
+      </div>
+
+      <!-- 子分頁 A：選擇題 -->
+      <div id="pharm-quiz" class="pharm-sub-content space-y-4">
+        <div class="bg-card rounded-2xl p-4 border border-borderSoft flex flex-wrap items-center justify-between gap-2 shadow-sm">
+          <div class="text-sm font-medium">
+            作答進度：<span id="quiz-answered" class="font-bold text-indigoDark">0</span> / <span id="quiz-total">0</span>
+            <span class="mx-2 text-borderSoft">|</span>
+            答對：<span id="quiz-correct" class="font-bold text-sage">0</span>
+          </div>
+          <button onclick="resetQuiz()" class="text-xs px-3 py-1.5 rounded-lg border border-borderSoft hover:bg-paper transition">重新作答</button>
+        </div>
+        <div id="quiz-list" class="space-y-4"></div>
+      </div>
+
+      <!-- 子分頁 B：名詞解釋閃卡 -->
+      <div id="pharm-flashcards" class="pharm-sub-content hidden">
+        <p class="text-xs text-textMuted mb-3">點擊卡片即可翻面查看解釋（共 15 張核心名詞）</p>
+        <div id="flashcard-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- 子分頁 C：簡答題重點 -->
+      <div id="pharm-short" class="pharm-sub-content hidden space-y-4">
+        <div id="short-list" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁 3：傷寒論 ==================== -->
+    <section id="tab-shanghan" class="tab-content hidden space-y-6">
+      <!-- 六經辨證 -->
+      <div>
+        <h2 class="text-base font-bold text-indigoDark mb-3 flex items-center gap-2">
+          <span class="w-1.5 h-5 bg-sage rounded-full"></span>
+          六經辨證核心方證
+        </h2>
+        <div id="shanghan-meridians" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- 必背條文遮蔽自測 -->
+      <div>
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-base font-bold text-indigoDark flex items-center gap-2">
+            <span class="w-1.5 h-5 bg-indigoDark rounded-full"></span>
+            必背條文遮蔽自測
+          </h2>
+          <span class="text-xs text-textMuted">點擊上方「開啟遮蔽自測」可一鍵隱藏關鍵方藥</span>
+        </div>
+        <div id="shanghan-verses" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁 4：內科病例分析 ==================== -->
+    <section id="tab-cases" class="tab-content hidden space-y-4">
+      <div class="flex items-center justify-between">
+        <p class="text-xs text-textMuted">點擊各病例卡片下方按鈕展開「診斷與治療原則」</p>
+        <button onclick="toggleAllCases()" id="btn-toggle-cases" class="text-xs px-3 py-1.5 rounded-lg bg-card border border-borderSoft hover:bg-sageLight transition font-medium">全部展開</button>
+      </div>
+      <div id="cases-list" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== 分頁 5：微生物學 ==================== -->
+    <section id="tab-micro" class="tab-content hidden space-y-4">
+      <!-- 子分頁切換 -->
+      <div class="flex gap-2 border-b border-borderSoft pb-2 overflow-x-auto no-scrollbar">
+        <button onclick="switchMicroSub('quiz')" class="micro-sub-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sage text-white whitespace-nowrap transition" data-sub="quiz">1. 互動選擇題</button>
+        <button onclick="switchMicroSub('flashcards')" class="micro-sub-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-card text-textMain border border-borderSoft whitespace-nowrap transition" data-sub="flashcards">2. 核心考點翻轉閃卡</button>
+        <button onclick="switchMicroSub('short')" class="micro-sub-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-card text-textMain border border-borderSoft whitespace-nowrap transition" data-sub="short">3. 簡答題與實驗重點</button>
+        <button onclick="switchMicroSub('tables')" class="micro-sub-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-card text-textMain border border-borderSoft whitespace-nowrap transition" data-sub="tables">4. 細菌/病毒/消毒比較表</button>
+      </div>
+
+      <!-- 子分頁 1：互動選擇題 -->
+      <div id="micro-quiz" class="micro-sub-content space-y-4">
+        <div class="bg-card rounded-2xl p-4 border border-borderSoft flex flex-wrap items-center justify-between gap-2 shadow-sm">
+          <div class="text-sm font-medium">
+            作答進度：<span id="micro-quiz-answered" class="font-bold text-indigoDark">0</span> / <span id="micro-quiz-total">0</span>
+            <span class="mx-2 text-borderSoft">|</span>
+            答對：<span id="micro-quiz-correct" class="font-bold text-sage">0</span>
+          </div>
+          <button onclick="resetMicroQuiz()" class="text-xs px-3 py-1.5 rounded-lg border border-borderSoft hover:bg-paper transition">重新作答</button>
+        </div>
+        <div id="micro-quiz-list" class="space-y-4"></div>
+      </div>
+
+      <!-- 子分頁 2：核心考點翻轉閃卡 -->
+      <div id="micro-flashcards" class="micro-sub-content hidden">
+        <p class="text-xs text-textMuted mb-3">點擊卡片即可翻面查看解釋（共 8 張核心考點）</p>
+        <div id="micro-flashcard-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- 子分頁 3：簡答題與實驗重點 -->
+      <div id="micro-short" class="micro-sub-content hidden space-y-3">
+        <div class="flex items-center justify-between">
+          <p class="text-xs text-textMuted">點擊標題展開詳細解答與實驗原理</p>
+          <button onclick="toggleAllMicroShort()" id="btn-toggle-micro-short" class="text-xs px-3 py-1.5 rounded-lg bg-card border border-borderSoft hover:bg-sageLight transition font-medium">全部展開</button>
+        </div>
+        <div id="micro-short-list" class="space-y-3"></div>
+      </div>
+
+      <!-- 子分頁 4：細菌與消毒比較表 -->
+      <div id="micro-tables" class="micro-sub-content hidden space-y-5">
+        <div id="micro-tables-list" class="space-y-5"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 手機版底部固定導覽列 -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-card border-t border-borderSoft shadow-[0_-4px_12px_rgba(0,0,0,0.06)] flex justify-around items-center px-1 py-2 pb-safe">
+    <button onclick="switchTab('internal')" class="tab-btn-mobile flex-1 flex flex-col items-center py-1 rounded-xl transition" data-tab="internal">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+      <span class="text-[11px] font-medium">中醫內科</span>
+    </button>
+    <button onclick="switchTab('pharm')" class="tab-btn-mobile flex-1 flex flex-col items-center py-1 rounded-xl transition" data-tab="pharm">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26.126.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+      <span class="text-[11px] font-medium">藥理學</span>
+    </button>
+    <button onclick="switchTab('shanghan')" class="tab-btn-mobile flex-1 flex flex-col items-center py-1 rounded-xl transition" data-tab="shanghan">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+      <span class="text-[11px] font-medium">傷寒論</span>
+    </button>
+    <button onclick="switchTab('cases')" class="tab-btn-mobile flex-1 flex flex-col items-center py-1 rounded-xl transition" data-tab="cases">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+      <span class="text-[11px] font-medium">內科病例</span>
+    </button>
+    <button onclick="switchTab('micro')" class="tab-btn-mobile flex-1 flex flex-col items-center py-1 rounded-xl transition" data-tab="micro">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+      <span class="text-[11px] font-medium">微生物</span>
+    </button>
+  </nav>
+
+  <!-- 錯題本彈窗 Modal -->
+  <div id="mistakes-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-card w-full max-w-2xl max-h-[85vh] rounded-2xl shadow-xl flex flex-col overflow-hidden">
+      <div class="px-5 py-4 bg-indigoDark text-white flex items-center justify-between">
+        <h3 class="font-bold text-base">我的錯題本</h3>
+        <div class="flex items-center gap-2">
+          <button onclick="clearMistakes()" class="text-xs px-2.5 py-1 rounded bg-white/15 hover:bg-white/25 transition">清空</button>
+          <button onclick="closeMistakesModal()" class="p-1 hover:bg-white/15 rounded-lg transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+          </button>
+        </div>
+      </div>
+      <div id="mistakes-list" class="p-5 overflow-y-auto space-y-3 text-sm"></div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== 資料庫 ====================
+
+    // 1. 中醫內科學（嚴格僅包含：肺系、心腦系、脾胃系）
+    const internalData = [
+      // 肺系病證 (8)
+      {
+        id: 'in-1', sys: '肺系病證', title: '感冒',
+        syndromes: [
+          { name: '風寒束表', method: '解表散寒', formula: '荊防敗毒散' },
+          { name: '風熱犯表', method: '解表清熱', formula: '銀翹散' },
+          { name: '暑濕襲表', method: '清暑祛濕解表', formula: '新加香薷飲' },
+          { name: '體虛感冒（氣虛）', method: '益氣解表', formula: '參蘇飲' },
+          { name: '體虛感冒（陰虛）', method: '滋陰解表', formula: '葳蕤湯' },
+        ]
+      },
+      {
+        id: 'in-2', sys: '肺系病證', title: '咳嗽',
+        syndromes: [
+          { name: '外感－風寒襲肺', method: '疏風散寒，宣肺止咳', formula: '三拗湯合止嗽散' },
+          { name: '外感－風熱犯肺', method: '疏風清熱，宣肺止咳', formula: '桑菊飲' },
+          { name: '外感－風燥傷肺', method: '疏風清肺，潤燥止咳', formula: '桑杏湯' },
+          { name: '內傷－痰濕蘊肺', method: '燥濕化痰，理氣止咳', formula: '二陳湯合三子養親湯' },
+          { name: '內傷－痰熱鬱肺', method: '清熱肅肺，豁痰止咳', formula: '清金化痰湯' },
+          { name: '內傷－肝火犯肺', method: '清肺瀉肝，順氣降火', formula: '黛蛤散合瀉白散' },
+          { name: '內傷－肺陰虧耗', method: '滋陰潤肺，化痰止咳', formula: '沙參麥冬湯' },
+          { name: '內傷－肺氣虛寒', method: '補肺益氣，溫肺散寒', formula: '溫肺湯' },
+          { name: '內傷－寒飲犯肺', method: '溫肺散寒，化飲止咳', formula: '小青龍湯' },
+        ]
+      },
+      {
+        id: 'in-3', sys: '肺系病證', title: '哮病',
+        syndromes: [
+          { name: '發作期－風哮', method: '疏風宣肺，化痰平哮', formula: '華蓋散' },
+          { name: '發作期－寒哮', method: '溫肺散寒，化痰平喘', formula: '射干麻黃湯' },
+          { name: '發作期－熱哮', method: '清熱宣肺，化痰定喘', formula: '定喘湯' },
+          { name: '發作期－虛哮', method: '補肺納腎，降氣化痰', formula: '平喘固本湯' },
+          { name: '緩解期－肺脾氣虛', method: '健脾益氣，補土生金', formula: '玉屏風散合六君子湯' },
+          { name: '緩解期－肺腎兩虛', method: '補肺益腎', formula: '金匱腎氣丸或七味都氣丸' },
+        ]
+      },
+      {
+        id: 'in-4', sys: '肺系病證', title: '喘證',
+        syndromes: [
+          { name: '實喘－風寒閉肺', method: '宣肺散寒', formula: '麻黃湯' },
+          { name: '實喘－表寒裡熱', method: '解表清裡，宣肺平喘', formula: '麻杏石甘湯' },
+          { name: '實喘－痰熱鬱肺', method: '清熱化痰，宣肺平喘', formula: '桑白皮湯' },
+          { name: '實喘－痰濁阻肺', method: '祛痰降逆，宣肺平喘', formula: '二陳湯合三子養親湯' },
+          { name: '實喘－水凌心肺', method: '溫陽利水，瀉肺平喘', formula: '真武湯合葶藶大棗瀉肺湯' },
+          { name: '實喘－肝氣乘肺', method: '開鬱降氣平喘', formula: '五磨飲子' },
+          { name: '虛喘－肺氣虛', method: '補肺益氣養陰', formula: '補肺湯合玉屏風散' },
+          { name: '虛喘－腎氣虛', method: '補腎納氣', formula: '金匱腎氣丸合參蛤散' },
+          { name: '虛喘－正虛喘脫', method: '扶陽固脫，鎮攝腎氣', formula: '參附湯送服黑錫丹配蛤蚧粉' },
+        ]
+      },
+      {
+        id: 'in-5', sys: '肺系病證', title: '肺癰',
+        syndromes: [
+          { name: '初期', method: '疏風散熱，清肺化痰', formula: '銀翹散' },
+          { name: '成癰期', method: '清肺解毒，化瘀消癰', formula: '千金葦莖湯合如金解毒散' },
+          { name: '潰膿期', method: '排膿解毒', formula: '加味桔梗湯' },
+          { name: '恢復期', method: '清養補肺', formula: '沙參清肺湯或桔梗杏仁煎' },
+        ]
+      },
+      {
+        id: 'in-6', sys: '肺系病證', title: '肺脹',
+        syndromes: [
+          { name: '痰濁阻肺', method: '化痰降氣，健脾益肺', formula: '二陳湯合三子養親湯' },
+          { name: '痰熱壅肺', method: '清肺化痰，降逆平喘', formula: '桑白皮湯' },
+          { name: '痰蒙神竅', method: '滌痰開竅，熄風', formula: '滌痰湯加安宮牛黃丸/至寶丹' },
+          { name: '陽虛水泛', method: '溫腎健脾，化飲利水', formula: '真武湯合五苓散' },
+          { name: '肺腎氣虛', method: '補肺納腎，降氣平喘', formula: '平喘固本湯' },
+        ]
+      },
+      {
+        id: 'in-7', sys: '肺系病證', title: '肺癆',
+        syndromes: [
+          { name: '肺陰虧虛', method: '滋陰潤肺', formula: '月華丸' },
+          { name: '陰虛火旺', method: '滋陰降火', formula: '百合固金湯合秦艽鱉甲散' },
+          { name: '氣陰耗傷', method: '益氣養陰', formula: '保真湯' },
+          { name: '陰陽兩虛', method: '滋陰補陽', formula: '補天大造丸' },
+        ]
+      },
+      {
+        id: 'in-8', sys: '肺系病證', title: '肺痿',
+        syndromes: [
+          { name: '虛熱', method: '滋陰清熱，潤肺生津', formula: '麥門冬湯合清燥救肺湯' },
+          { name: '虛寒', method: '溫肺益氣', formula: '甘草乾薑湯或生薑甘草湯' },
+        ]
+      },
+      // 心腦系疾病 (11)
+      {
+        id: 'in-9', sys: '心腦系疾病', title: '心悸',
+        syndromes: [
+          { name: '本虛－心虛膽怯', method: '鎮驚定志，養心安神', formula: '安神定志丸' },
+          { name: '本虛－心脾兩虛', method: '補血養心，益氣安神', formula: '歸脾湯' },
+          { name: '本虛－陰虛火旺', method: '滋陰清火，養心安神', formula: '天王補心丹或硃砂安神丸' },
+          { name: '本虛－心陽不振', method: '溫補心陽，安神定悸', formula: '桂枝甘草龍骨牡蠣湯合參附湯' },
+          { name: '標實－水飲凌心', method: '振奮心陽，化氣行水', formula: '苓桂術甘湯' },
+          { name: '標實－心脈瘀阻', method: '活血化瘀，理氣通絡', formula: '桃仁紅花煎合桂枝甘草龍骨牡蠣湯' },
+          { name: '標實－痰火擾心', method: '清熱化痰，寧心安神', formula: '黃連溫膽湯' },
+          { name: '標實－邪毒侵心', method: '清熱解毒，養心安神', formula: '銀翹散' },
+        ]
+      },
+      {
+        id: 'in-10', sys: '心腦系疾病', title: '胸痹',
+        syndromes: [
+          { name: '寒凝心脈', method: '辛溫散寒，宣通心陽', formula: '瓜蔞薤白白酒湯合當歸四逆湯' },
+          { name: '氣滯血瘀', method: '活血化瘀，通脈止痛', formula: '血府逐瘀湯' },
+          { name: '痰濁閉阻', method: '通陽泄濁，豁痰宣痹', formula: '瓜蔞薤白半夏湯合滌痰湯' },
+          { name: '氣陰兩虛', method: '益氣養陰，活血通脈', formula: '生脈散合人參養榮湯' },
+          { name: '心腎陰虛', method: '滋陰清火，養心和絡', formula: '天王補心丹合六味地黃丸' },
+          { name: '心腎陽虛', method: '溫補陽氣，振奮心陽', formula: '參附湯合右歸飲' },
+        ]
+      },
+      {
+        id: 'in-11', sys: '心腦系疾病', title: '不寐',
+        syndromes: [
+          { name: '肝火擾心', method: '疏肝瀉火，鎮心安神', formula: '龍膽瀉肝湯' },
+          { name: '痰熱內擾', method: '清化痰熱，和中安神', formula: '黃連溫膽湯' },
+          { name: '心腎不交', method: '滋陰降火，交通心腎', formula: '六味地黃丸合交泰丸' },
+          { name: '心脾兩虛', method: '補益心脾，養血安神', formula: '歸脾湯' },
+          { name: '心膽氣虛', method: '益氣鎮驚，安神定志', formula: '安神定志丸合酸棗仁湯' },
+        ]
+      },
+      {
+        id: 'in-12', sys: '心腦系疾病', title: '癲狂',
+        syndromes: [
+          { name: '癲證－痰氣鬱結', method: '理氣解鬱，化痰醒神', formula: '順氣導痰湯' },
+          { name: '癲證－心脾兩虛', method: '健脾益氣，養心安神', formula: '養心湯送服越鞠丸' },
+          { name: '癲證－肝鬱氣滯', method: '疏肝理氣，解鬱安神', formula: '柴胡疏肝散' },
+          { name: '狂證－痰火擾神', method: '清心瀉火，滌痰醒神', formula: '生鐵落飲' },
+          { name: '狂證－陰虛火旺', method: '育陰潛陽，交通心腎', formula: '二陰煎' },
+          { name: '狂證－氣血凝滯', method: '豁痰化瘀，調暢氣機', formula: '癲狂夢醒湯送服大黃蟅蟲丸' },
+          { name: '狂證－氣陰兩虛', method: '益氣養陰，清熱安神', formula: '四君子湯送服大補陰丸' },
+        ]
+      },
+      {
+        id: 'in-13', sys: '心腦系疾病', title: '癇病',
+        syndromes: [
+          { name: '發作期－陽癇', method: '清熱鎮驚，滌痰開竅', formula: '清熱鎮驚湯' },
+          { name: '發作期－陰癇', method: '溫化寒痰，熄風止痙', formula: '五生丸' },
+          { name: '休止期－肝火痰熱', method: '清肝瀉火，化痰寧神', formula: '龍膽瀉肝湯合滌痰湯' },
+          { name: '休止期－風痰閉阻', method: '滌痰熄風，開竅定癇', formula: '定癇丸' },
+          { name: '休止期－心脾兩虛', method: '補益氣血，健脾寧心', formula: '六君子湯合歸脾湯' },
+          { name: '休止期－肝腎陰虛', method: '滋補肝腎，潛陽安神', formula: '大補元煎' },
+        ]
+      },
+      {
+        id: 'in-14', sys: '心腦系疾病', title: '癡呆',
+        syndromes: [
+          { name: '髓海不足', method: '補腎益髓，填精養神', formula: '七福飲' },
+          { name: '脾腎兩虛', method: '補腎健脾，益氣生精', formula: '還少丹' },
+          { name: '痰濁蒙竅', method: '豁痰開竅，健脾化濁', formula: '滌痰湯' },
+          { name: '瘀血內阻', method: '活血化瘀，開竅醒腦', formula: '通竅活血湯' },
+        ]
+      },
+      {
+        id: 'in-15', sys: '心腦系疾病', title: '健忘',
+        syndromes: [
+          { name: '心脾不足', method: '補益心脾，養血安神', formula: '歸脾湯' },
+          { name: '腎精虧耗', method: '補腎填精', formula: '河車大造丸' },
+          { name: '痰濁擾心', method: '化痰寧心', formula: '溫膽湯' },
+          { name: '瘀血阻絡', method: '活血化瘀，通絡醒神', formula: '血府逐瘀湯' },
+        ]
+      },
+      {
+        id: 'in-16', sys: '心腦系疾病', title: '厥證',
+        syndromes: [
+          { name: '氣厥－實證', method: '開鬱順氣', formula: '五磨飲子' },
+          { name: '氣厥－虛證', method: '補氣回陽', formula: '四味回陽飲' },
+          { name: '血厥－實證', method: '平肝潛陽，理氣通瘀', formula: '通瘀煎' },
+          { name: '血厥－虛證', method: '補養氣血', formula: '獨參湯繼用人參養榮湯' },
+          { name: '痰厥', method: '行氣豁痰', formula: '導痰湯' },
+          { name: '食厥', method: '和中消導', formula: '先鹽湯探吐，再神術散合保和丸' },
+          { name: '暑厥', method: '清暑益氣，開竅醒神', formula: '牛黃清心丸/紫雪丹，繼用白虎加人參湯或清暑益氣湯' },
+        ]
+      },
+      {
+        id: 'in-17', sys: '心腦系疾病', title: '頭痛',
+        syndromes: [
+          { name: '外感－風寒頭痛', method: '疏散風寒止痛', formula: '川芎茶調散' },
+          { name: '外感－風熱頭痛', method: '疏風清熱和絡', formula: '芎芷石膏湯' },
+          { name: '外感－風濕頭痛', method: '祛風勝濕通竅', formula: '羌活勝濕湯' },
+          { name: '內傷－肝陽頭痛', method: '平肝潛陽熄風', formula: '天麻鉤藤飲' },
+          { name: '內傷－血虛頭痛', method: '養血滋陰，和絡止痛', formula: '八珍湯' },
+          { name: '內傷－腎虛頭痛', method: '養陰補腎，填精生髓', formula: '大補元煎' },
+          { name: '內傷－痰濁頭痛', method: '健脾燥濕，化痰降逆', formula: '半夏白術天麻湯' },
+          { name: '內傷－瘀血頭痛', method: '活血化瘀，通竅止痛', formula: '通竅活血湯' },
+        ]
+      },
+      {
+        id: 'in-18', sys: '心腦系疾病', title: '眩暈',
+        syndromes: [
+          { name: '腎精不足（陰虛）', method: '滋陰填精', formula: '左歸丸' },
+          { name: '腎精不足（陽虛）', method: '溫補腎陽，益精', formula: '右歸丸' },
+          { name: '氣血虧虛', method: '補益氣血，調養心脾', formula: '歸脾湯' },
+          { name: '肝陽上亢', method: '平肝潛陽，清火熄風', formula: '天麻鉤藤飲' },
+          { name: '痰濁上蒙', method: '化痰祛濕，健脾和胃', formula: '半夏白術天麻湯' },
+          { name: '瘀血阻竅', method: '祛瘀生新，活血通竅', formula: '通竅活血湯' },
+        ]
+      },
+      {
+        id: 'in-19', sys: '心腦系疾病', title: '中風',
+        syndromes: [
+          { name: '中經絡－風痰阻絡', method: '祛風化痰通絡', formula: '化痰通絡湯' },
+          { name: '中經絡－陰虛風動', method: '滋陰潛陽，熄風通絡', formula: '鎮肝熄風湯' },
+          { name: '中經絡－肝陽暴亢', method: '平肝潛陽，活血通絡', formula: '天麻鉤藤飲' },
+          { name: '中經絡－氣虛血瘀', method: '益氣活血，化瘀通絡', formula: '補陽還五湯' },
+          { name: '中臟腑－痰熱腑實', method: '通腑泄熱，熄風化痰', formula: '羚角鉤藤湯加至寶丹/安宮牛黃丸' },
+          { name: '中臟腑－風火閉竅', method: '清肝熄風，辛涼開竅', formula: '天麻鉤藤飲加紫雪丹/安宮牛黃丸' },
+          { name: '中臟腑－痰濕閉竅', method: '豁痰熄風，辛溫開竅', formula: '滌痰湯加蘇合香丸' },
+          { name: '中臟腑－陰陽離決', method: '回陽救逆，益氣固脫', formula: '參附湯合生脈飲' },
+          { name: '恢復期－風痰瘀阻', method: '搜風化痰，行瘀通絡', formula: '解語丹' },
+          { name: '恢復期－氣虛血瘀', method: '益氣養血，化瘀通絡', formula: '補陽還五湯' },
+          { name: '恢復期－肝腎虧虛', method: '滋養肝腎', formula: '地黃飲子' },
+        ]
+      },
+      // 脾胃系疾病 (9)
+      {
+        id: 'in-20', sys: '脾胃系疾病', title: '胃痛',
+        syndromes: [
+          { name: '寒邪客胃', method: '溫胃散寒，行氣止痛', formula: '良附丸' },
+          { name: '飲食停滯', method: '消食導滯，和胃止痛', formula: '保和丸' },
+          { name: '肝氣犯胃', method: '疏肝解鬱，理氣止痛', formula: '柴胡疏肝散' },
+          { name: '肝胃鬱熱', method: '疏肝泄熱，和胃止痛', formula: '丹梔逍遙散' },
+          { name: '濕熱中阻', method: '清化濕熱，理氣和中', formula: '清中湯' },
+          { name: '瘀血停滯', method: '化瘀通絡，理氣和胃', formula: '失笑散合丹參飲' },
+          { name: '胃陰虧虛', method: '養陰益胃，和中止痛', formula: '一貫煎合芍藥甘草湯' },
+          { name: '脾胃虛寒', method: '溫中健脾，和胃止痛', formula: '黃芪建中湯' },
+        ]
+      },
+      {
+        id: 'in-21', sys: '脾胃系疾病', title: '痞滿',
+        syndromes: [
+          { name: '實痞－邪熱內陷', method: '瀉熱消痞', formula: '大黃黃連瀉心湯' },
+          { name: '實痞－飲食停滯', method: '消食和胃，行氣消痞', formula: '保和丸' },
+          { name: '實痞－痰濕內阻', method: '除濕化痰，理氣和中', formula: '二陳湯' },
+          { name: '實痞－肝鬱氣滯', method: '疏肝解鬱，和胃消痞', formula: '越鞠丸' },
+          { name: '虛痞－脾胃虛弱', method: '補氣健脾，升清降濁', formula: '補中益氣湯' },
+          { name: '虛痞－胃陰不足', method: '養陰益胃，調中消痞', formula: '益胃湯' },
+        ]
+      },
+      {
+        id: 'in-22', sys: '脾胃系疾病', title: '嘔吐',
+        syndromes: [
+          { name: '實證－外邪犯胃', method: '疏邪解表，化濁和中', formula: '藿香正氣散' },
+          { name: '實證－飲食停滯', method: '消食化滯，和胃降逆', formula: '保和丸' },
+          { name: '實證－痰飲內阻', method: '溫中化飲，和胃降逆', formula: '小半夏湯合苓桂術甘湯' },
+          { name: '實證－肝氣犯胃', method: '疏肝理氣，和胃降逆', formula: '四逆散合半夏厚朴湯' },
+          { name: '虛證－脾胃虛弱', method: '健脾益氣，和胃降逆', formula: '香砂六君子湯' },
+          { name: '虛證－胃陰不足', method: '滋養胃陰，降逆止嘔', formula: '麥門冬湯' },
+        ]
+      },
+      {
+        id: 'in-23', sys: '脾胃系疾病', title: '噎膈',
+        syndromes: [
+          { name: '痰氣交阻', method: '開鬱化痰，潤燥降氣', formula: '啟膈散' },
+          { name: '津虧熱結', method: '滋陰養血，潤燥生津', formula: '五汁安中飲' },
+          { name: '瘀血內結', method: '滋陰養血，破血行瘀', formula: '通幽湯' },
+          { name: '氣虛陽微（溫脾）', method: '溫補脾胃，益氣', formula: '補氣運脾湯' },
+          { name: '氣虛陽微（溫腎）', method: '溫補腎陽', formula: '右歸丸' },
+        ]
+      },
+      {
+        id: 'in-24', sys: '脾胃系疾病', title: '呃逆',
+        syndromes: [
+          { name: '胃中寒冷', method: '溫中散寒，降逆止呃', formula: '丁香散' },
+          { name: '胃火上逆', method: '清胃泄熱，降逆止呃', formula: '竹葉石膏湯' },
+          { name: '氣機鬱滯', method: '順氣解鬱，和胃降逆', formula: '五磨飲子' },
+          { name: '脾胃陽虛', method: '溫補脾胃，和中降逆', formula: '理中丸' },
+          { name: '胃陰不足', method: '益胃生津，降逆止呃', formula: '益胃湯' },
+        ]
+      },
+      {
+        id: 'in-25', sys: '脾胃系疾病', title: '腹痛',
+        syndromes: [
+          { name: '寒邪內阻', method: '散寒溫裡，理氣止痛', formula: '良附丸合正氣天香散' },
+          { name: '濕熱壅滯', method: '泄熱通腑，行氣導滯', formula: '大承氣湯' },
+          { name: '飲食積滯', method: '消食導滯，理氣止痛', formula: '枳實導滯丸' },
+          { name: '肝鬱氣滯', method: '疏肝解鬱，理氣止痛', formula: '柴胡疏肝散' },
+          { name: '瘀血阻滯', method: '活血化瘀，和絡止痛', formula: '少腹逐瘀湯' },
+          { name: '中臟虛寒', method: '溫中補虛，緩急止痛', formula: '黃芪建中湯' },
+        ]
+      },
+      {
+        id: 'in-26', sys: '脾胃系疾病', title: '泄瀉',
+        syndromes: [
+          { name: '暴瀉－寒濕內盛', method: '散寒化濕', formula: '藿香正氣散' },
+          { name: '暴瀉－濕熱傷中', method: '清熱利濕', formula: '葛根芩連湯' },
+          { name: '暴瀉－食滯腸胃', method: '消食導滯', formula: '保和丸' },
+          { name: '久瀉－脾胃虛弱', method: '健脾益氣，化濕止瀉', formula: '參苓白術散' },
+          { name: '久瀉－腎陽虛衰', method: '溫腎健脾，固澀止瀉', formula: '四神丸' },
+          { name: '久瀉－肝氣乘脾', method: '抑肝扶脾', formula: '痛瀉要方' },
+        ]
+      },
+      {
+        id: 'in-27', sys: '脾胃系疾病', title: '痢疾',
+        syndromes: [
+          { name: '濕熱痢', method: '清腸化濕，調氣和血', formula: '芍藥湯' },
+          { name: '疫毒痢', method: '清熱解毒，涼血除積', formula: '白頭翁湯' },
+          { name: '寒濕痢', method: '溫中燥濕，理氣和血', formula: '胃苓湯去澤瀉豬苓' },
+          { name: '陰虛痢', method: '養陰和營，清腸化濕', formula: '駐車丸' },
+          { name: '虛寒痢', method: '溫補脾腎，收澀固脫', formula: '桃花湯合真人養臟湯' },
+          { name: '休息痢', method: '溫中清腸，調氣化滯', formula: '連理湯' },
+        ]
+      },
+      {
+        id: 'in-28', sys: '脾胃系疾病', title: '便秘',
+        syndromes: [
+          { name: '實秘－腸胃積熱', method: '瀉熱導滯，潤腸通便', formula: '麻子仁丸' },
+          { name: '實秘－氣機鬱滯', method: '順氣導滯', formula: '六磨湯' },
+          { name: '實秘－陰寒積滯', method: '溫裡散寒，通便止痛', formula: '大黃附子湯' },
+          { name: '虛秘－氣虛', method: '益氣潤腸', formula: '黃芪湯' },
+          { name: '虛秘－血虛', method: '養血潤燥', formula: '潤腸丸' },
+          { name: '虛秘－陰虛', method: '滋陰通便', formula: '增液湯' },
+          { name: '虛秘－陽虛', method: '溫陽通便', formula: '濟川煎' },
+        ]
+      }
+    ];
+
+    // 7. 微生物學資料
+    const microQuiz = [
+      { id: 'mq-1', q: '革蘭氏陽性菌 (G+) 與革蘭氏陰性菌 (G-) 細胞壁結構的主要差異在於？', opts: ['G+ 菌含有大量脂多糖 (LPS)', 'G+ 菌肽聚糖層較厚且含磷壁酸', 'G- 菌不含肽聚糖', 'G- 菌無外膜結構'], ans: 1, exp: 'G+ 菌細胞壁肽聚糖層厚（15-50層），並含特異的磷壁酸；G- 菌肽聚糖薄（1-2層），但具外膜與脂多糖（內毒素）。' },
+      { id: 'mq-2', q: '關於「滅菌 (Sterilization)」與「消毒 (Disinfection)」的敘述，何者正確？', opts: ['消毒可殺死所有細菌芽孢', '滅菌是指殺滅物體上所有微生物（含芽孢）', '紫外線照射可達到完全滅菌', '75% 酒精常用於手術器械滅菌'], ans: 1, exp: '滅菌能殺滅包括細菌芽孢在內的所有微生物；消毒僅殺滅病原微生物，未必能殺死芽孢。' },
+      { id: 'mq-3', q: '紫外線 (UV 254nm) 殺菌的主要作用機制是？', opts: ['破壞細胞壁肽聚糖', '使蛋白質變性凝固', '使 DNA 相鄰嘧啶形成二聚體，干擾複製轉錄', '溶解細胞膜脂質'], ans: 2, exp: '254nm 波長紫外線能被 DNA 吸收，導致相鄰胸腺嘧啶形成二聚體，阻礙 DNA 複製與轉錄。穿透力弱，僅用於空氣與物體表面。' },
+      { id: 'mq-4', q: '下列何者為革蘭氏陰性菌「內毒素 (Endotoxin)」的化學本質與特性？', opts: ['蛋白質，毒性極強，耐熱差', '脂多糖 (LPS)，耐熱，無特異性', '多醣體，可製成類毒素', '脂質，由活菌主動分泌'], ans: 1, exp: '內毒素是 G- 菌細胞壁的脂多糖（LPS），菌體裂解後釋放，耐熱（160℃ 2-4小時破壞），不可製成類毒素。' },
+      { id: 'mq-5', q: '臨床上引起化膿性皮膚感染（癤、癰）、食物中毒且血漿凝固酶陽性的球菌是？', opts: ['A群乙型溶血性鏈球菌', '金黃色葡萄球菌', '肺炎鏈球菌', '腦膜炎奈瑟菌'], ans: 1, exp: '金黃色葡萄球菌（Staphylococcus aureus）血漿凝固酶陽性，為重要致病性化膿菌。' },
+      { id: 'mq-6', q: '大腸埃希菌 (E. coli) 與沙門氏菌 (Salmonella) 的共同特徵是？', opts: ['均為革蘭氏陽性桿菌', '均屬於腸桿菌科 G- 桿菌', '均能產生芽孢', '均對乳糖發酵呈陽性'], ans: 1, exp: '兩者皆為腸桿菌科 G- 桿菌；區別在於 E. coli 通常發酵乳糖，而 Salmonella 不發酵乳糖。' },
+      { id: 'mq-7', q: '乙肝五項檢查（兩對半）中，所謂「大三陽」是指哪三項呈陽性？', opts: ['HBsAg、anti-HBs、HBeAg', 'HBsAg、HBeAg、anti-HBc', 'HBsAg、anti-HBe、anti-HBc', 'anti-HBs、anti-HBe、anti-HBc'], ans: 1, exp: '大三陽為 HBsAg(+)、HBeAg(+)、anti-HBc(+)，提示病毒複製活躍、傳染性強。' },
+      { id: 'mq-8', q: '關於人類免疫缺乏病毒 (HIV) 與流感病毒的敘述，何者正確？', opts: ['HIV 主要攻擊 CD8+ T 細胞', '流感病毒基因組為雙股 DNA', 'HIV 為反轉錄病毒，主要攻擊 CD4+ T 細胞', '兩者皆無包膜結構'], ans: 2, exp: 'HIV 屬於反轉錄病毒（RNA），專一性侵犯 CD4+ T 淋巴細胞；兩者皆具有包膜結構。' },
+      { id: 'mq-9', q: '白色念珠菌 (Candida albicans) 在臨床上最常見引起的感染是？', opts: ['細菌性痢疾', '口腔鵝口瘡與外陰陰道炎', '病毒性肝炎', '大葉性肺炎'], ans: 1, exp: '白色念珠菌屬機會致病性真菌，長期使用廣譜抗生素或免疫力低下時易引發鵝口瘡或陰道炎。' },
+      { id: 'mq-10', q: '醫院對耐高溫手術器械進行徹底滅菌，最常用且最可靠的方法是？', opts: ['高壓蒸汽滅菌法 (121℃, 15-20分鐘)', '紫外線照射 30 分鐘', '75% 乙醇浸泡', '煮沸消毒法 5 分鐘'], ans: 0, exp: '高壓蒸汽滅菌法（121.3℃、103.4 kPa、15-20分鐘）能殺滅包括芽孢在內的所有微生物。' },
+    ];
+
+    const microFlashcards = [
+      { term: '芽孢 (Spore)', def: '某些革蘭氏陽性桿菌（如破傷風、炭疽、肉毒桿菌）在不利環境下形成的休眠體，對熱、乾燥、化學消毒劑抵抗力極強。' },
+      { term: '質粒 (Plasmid)', def: '細菌染色體外的雙股環狀 DNA，能自主複製，常攜帶抗藥性 (R質粒)、毒力或致育 (F質粒) 基因。' },
+      { term: '內毒素 vs 外毒素', def: '內毒素為 G- 菌細胞壁 LPS（耐熱、菌體裂解後釋放）；外毒素為蛋白質（多由 G+ 菌分泌，毒性強、不耐熱、可製成類毒素）。' },
+      { term: '紫外線殺菌機制', def: '波長 254nm 的紫外線使 DNA 相鄰嘧啶形成二聚體，干擾 DNA 複製與轉錄，穿透力差，僅適於空氣與表面消毒。' },
+      { term: '高壓蒸汽滅菌', def: '121.3℃、103.4 kPa、維持 15-20 分鐘，利用潛熱使蛋白質變性，為最可靠的滅菌法（可殺芽孢）。' },
+      { term: '菌群失調', def: '因長期使用廣譜抗生素或宿主免疫下降，導致正常菌群間的比例失衡，易引發二重感染（如難辨梭菌、白色念珠菌）。' },
+      { term: '大三陽 / 小三陽', def: '大三陽：HBsAg、HBeAg、anti-HBc 陽性（病毒複製活躍）；小三陽：HBsAg、anti-HBe、anti-HBc 陽性（複製通常較低）。' },
+      { term: '正常菌群', def: '寄居於健康人體體表及與外界相通腔道的微生物群，具生物拮抗、營養合成與促進免疫發育等生理作用。' },
+    ];
+
+    const microShort = [
+      {
+        id: 'ms-1',
+        title: '1. 紫外線 (UV) 與化學消毒劑的殺菌原理及實驗對照設計',
+        content: '• <b>紫外線 (254nm)</b>：誘導細菌 DNA 產生嘧啶二聚體，阻礙複製轉錄。缺點是穿透力弱，易被灰塵與玻璃阻擋。<br>• <b>化學消毒劑</b>：如 75% 酒精（使蛋白質變性脫水，過濃反而在表層形成保護膜）、含氯消毒劑（次氯酸氧化破壞酶系統與細胞膜）。<br>• <b>實驗對照</b>：需設立「陽性對照組」（未處理細菌，證明培養基與菌液活性正常）及「陰性對照組」（空白培養基，證明無雜菌污染）。'
+      },
+      {
+        id: 'ms-2',
+        title: '2. 革蘭氏染色 (Gram Staining) 步驟與機轉',
+        content: '• <b>四步驟</b>：① 結晶紫初染（1分鐘）→ ② 盧氏碘液媒染（1分鐘）→ ③ 95% 酒精脫色（約30秒，關鍵步驟）→ ④ 番紅復染（30-60秒）。<br>• <b>機轉</b>：G+ 菌細胞壁肽聚糖厚且交聯緊密，經酒精脫水後孔徑縮小，結晶紫-碘複合物無法洗出，呈<b>紫色</b>；G- 菌含脂質外膜，經酒精溶解後通透性增加，複合物被洗出，復染後呈<b>紅色</b>。'
+      },
+      {
+        id: 'ms-3',
+        title: '3. 內毒素 (Endotoxin) 與外毒素 (Exotoxin) 的區別',
+        content: '• <b>來源</b>：外毒素多由 G+ 菌及少數 G- 菌活菌分泌；內毒素存在於 G- 菌細胞壁，死後裂解釋放。<br>• <b>本質</b>：外毒素為蛋白質；內毒素為脂多糖 (LPS)。<br>• <b>穩定性</b>：外毒素不耐熱（60-80℃ 30分鐘破壞）；內毒素極耐熱（160℃ 2-4小時）。<br>• <b>抗原性與類毒素</b>：外毒素抗原性強，經甲醛處理可製成類毒素；內毒素抗原性弱，不能製成類毒素。'
+      }
+    ];
+
+    const microTables = [
+      {
+        title: '表 1：G+ 與 G- 細胞壁結構比較',
+        rows: [
+          ['比較項目', '革蘭氏陽性菌 (G+)', '革蘭氏陰性菌 (G-)'],
+          ['肽聚糖層厚度', '厚（15-50 層），交聯緊密', '薄（1-2 層），交聯疏鬆'],
+          ['磷壁酸', '有（特有成分）', '無'],
+          ['外膜與脂多糖 (LPS)', '無', '有（即內毒素，含量高）'],
+          ['對青黴素敏感度', '高（抑制肽聚糖合成）', '低（受外膜屏障保護）']
+        ]
+      },
+      {
+        title: '表 2：內毒素與外毒素比較',
+        rows: [
+          ['比較項目', '外毒素 (Exotoxin)', '內毒素 (Endotoxin)'],
+          ['化學本質', '蛋白質', '脂多糖 (LPS)'],
+          ['耐熱性', '差（60-80℃ 破壞）', '極強（160℃ 2-4 小時）'],
+          ['毒性作用', '極強，具高度組織特異性', '較弱，各菌反應相似（發熱、休克、DIC）'],
+          ['類毒素製備', '可（甲醛脫毒）', '不可']
+        ]
+      },
+      {
+        title: '表 3：常見物理與化學消毒滅菌法對比',
+        rows: [
+          ['方法 / 藥劑', '級別', '主要作用機制', '常見用途與注意事項'],
+          ['高壓蒸汽滅菌 (121℃)', '滅菌', '高溫潛熱使蛋白質變性', '手術器械、培養基（可殺芽孢）'],
+          ['紫外線 (254nm)', '消毒', 'DNA 形成嘧啶二聚體', '空氣與物體表面（穿透力極弱）'],
+          ['75% 酒精 (乙醇)', '中效消毒', '使蛋白質變性與脫水', '皮膚與一般物表（對芽孢無效）'],
+          ['含氯消毒劑 (如漂白水)', '中-高效', '次氯酸強氧化破壞結構', '環境、排泄物、醫療廢水消毒']
+        ]
+      }
+    ];
+
+    // ==================== 狀態管理 ====================
+    let currentTab = 'internal';
+    let currentInternalFilter = '全部';
+    let globalMask = false;
+    let quizAnswers = {}; // { id: selectedIndex }
+    let microQuizAnswers = JSON.parse(localStorage.getItem('tcm_micro_quiz') || '{}');
+    let allCasesExpanded = false;
+    let allMicroShortExpanded = false;
+    const shanghanVerses = [
+      { id: 'sv-1', num: '第 1 條', text: '太陽之為病，脈浮，頭項強痛而惡寒。', key: '太陽病提綱' },
+      { id: 'sv-2', num: '第 12 條', text: '太陽中風，陽浮而陰弱……發熱，汗出，惡風，脈緩者，', key: '桂枝湯主之' },
+      { id: 'sv-3', num: '第 35 條', text: '太陽病，頭痛，發熱，身疼，腰痛，骨節疼痛，惡風，無汗而喘者，', key: '麻黃湯主之' },
+      { id: 'sv-4', num: '第 38 條', text: '太陽中風，脈浮緊，發熱惡寒，身疼痛，不汗出而煩躁者，', key: '大青龍湯主之' },
+      { id: 'sv-5', num: '第 40 條', text: '傷寒表不解，心下有水氣，乾嘔發熱而欬……', key: '小青龍湯主之' },
+      { id: 'sv-6', num: '第 71 條', text: '太陽病，發汗後，大汗出，胃中乾，煩躁不得眠，欲得飲水者……脈浮，小便不利，微熱消渴者，', key: '五苓散主之' },
+      { id: 'sv-7', num: '第 106 條', text: '太陽病不解，熱結膀胱，其人如狂，血自下，下者愈……其外未解者，先解外，外解已，但少腹急結者，', key: '桃核承氣湯主之' },
+      { id: 'sv-8', num: '第 168 條', text: '傷寒若吐若下後，七八日不解，熱結在裡，表裡俱熱，時時惡風，大渴，舌上乾燥而煩，欲飲水數升者，', key: '白虎加人參湯主之' },
+      { id: 'sv-9', num: '第 208 條', text: '陽明病，脈遲，雖汗出不惡寒者，其身必重，短氣，腹滿而喘，有潮熱者，此外欲解，可攻裡也。手足濈然汗出者，此大便已硬也，', key: '大承氣湯主之' },
+      { id: 'sv-10', num: '第 96 條', text: '傷寒五六日中風，往來寒熱，胸脅苦滿，默默不欲飲食，心煩喜嘔……', key: '小柴胡湯主之' },
+      { id: 'sv-11', num: '第 273 條', text: '太陰之為病，腹滿而吐，食不下，自利益甚，時腹自痛。若下之，必胸下結硬。', key: '理中湯（丸）' },
+      { id: 'sv-12', num: '第 323 條', text: '少陰病，脈沉者，急溫之，宜', key: '四逆湯' },
+      { id: 'sv-13', num: '第 317 條', text: '少陰病，下利清穀，裡寒外熱，手足厥逆，脈微欲絕，身反不惡寒，其人面色赤……', key: '通脈四逆湯主之' },
+      { id: 'sv-14', num: '第 316 條', text: '少陰病，二三日不已，至四五日，腹痛，小便不利，四肢沉重疼痛，自下利者，此為有水氣……', key: '真武湯主之' },
+      { id: 'sv-15', num: '第 303 條', text: '少陰病，得之二三日以上，心中煩，不得臥，', key: '黃連阿膠湯主之' },
+      { id: 'sv-16', num: '第 338 條', text: '傷寒脈微而厥，至七八日膚冷，其人躁無暫安時者，此為臟厥，非蚘厥也。蚘厥者……又主久利。', key: '烏梅丸主之' },
+      { id: 'sv-17', num: '第 371 條', text: '熱利下重者，', key: '白頭翁湯主之' },
+      { id: 'sv-18', num: '第 351 條', text: '手足厥寒，脈細欲絕者，', key: '當歸四逆湯主之' },
+    ];
+
+    // 6. 內科病例分析 (12)
+    const casesData = [
+      {
+        id: 'c-1', title: '病例 1：COPD 併發自發性氣胸', tag: '呼吸系統',
+        history: '53歲女性，反覆咳嗽、咳痰、喘息 10 餘年。劇烈咳嗽後突發右側胸痛，呼吸困難明顯加重。查體：右胸飽滿，氣管向左移位，右側叩診呈鼓音，呼吸音明顯減弱。',
+        exam: '首選檢查：X 線胸片（可明確氣胸壓縮程度與肺邊緣）。',
+        diag: '1. 慢性阻塞性肺疾病（COPD）；2. 右側自發性氣胸。',
+        treat: '① 一般治療：吸氧、止痛鎮靜、保持大便通暢、止咳；② 排氣治療：根據肺壓縮程度行胸腔穿刺抽氣或胸腔閉式引流；③ 積極控制基礎病（抗感染、支氣管擴張劑）。'
+      },
+      {
+        id: 'c-2', title: '病例 2：COPD 急性加重合併 II 型呼吸衰竭', tag: '呼吸系統',
+        history: '68歲男性，反覆咳嗽咳痰 20 年，發熱、喘息加重 3 天，意識嗜睡。',
+        exam: '動脈血氣分析：pH 7.23，PaO2 48 mmHg，PaCO2 56 mmHg。',
+        diag: '1. COPD 急性加重期（AECOPD）；2. II 型呼吸衰竭（伴呼吸性酸中毒）。',
+        treat: '① 持續低流量吸氧（1-2 L/min，目標 SpO2 88-92%）；② 保持氣道通暢、使用支氣管擴張劑（β2 激動劑、抗膽鹼藥）與全身糖皮質激素；③ 經驗性抗感染治療；④ 必要時給予無創正壓通氣（NPPV）。'
+      },
+      {
+        id: 'c-3', title: '病例 3：高血壓 3 級（極高危）/ 高血壓腦病', tag: '循環系統',
+        history: '48歲男性，高血壓病史 8 年，未規律服藥。突發劇烈頭痛、噴射性嘔吐、視物模糊，隨後出現肢體抽搐。',
+        exam: '血壓 BP 210/140 mmHg，眼底可見視乳頭水腫。',
+        diag: '1. 高血壓 3 級（極高危）；2. 高血壓腦病（高血壓急症）。',
+        treat: '① 立即靜脈降壓：首選硝普鈉或尼卡地平，快速平穩降壓；② 降低顱內壓：20% 甘露醇靜脈快速滴注；③ 鎮靜止痙（如地西泮）；④ 嚴密監測神志、血壓與腎功能。'
+      },
+      {
+        id: 'c-4', title: '病例 4：冠心病、不穩定型心絞痛、心功能 IV 級、高血壓腎病、慢性腎衰竭', tag: '循環/腎臟',
+        history: '78歲男性，胸悶胸痛反覆發作，近一週靜息狀態下亦發作，伴端坐呼吸、雙下肢重度浮腫。',
+        exam: '心臟超音波：LVEF 33%；血肌酐 Cr 249 μmol/L。',
+        diag: '1. 冠心病、不穩定型心絞痛；2. 慢性心力衰竭急性加重，心功能 IV 級（NYHA）；3. 高血壓腎病、慢性腎衰竭。',
+        treat: '① 抗缺血/抗栓：硝酸酯類、雙聯抗血小板（阿司匹林+氯吡格雷）、低分子肝素抗凝、他汀調脂；② 抗心衰：利尿劑（呋塞米）、小劑量擴血管藥，腎功能不全慎用或減量調整 ACEI/ARB；③ 控制血壓與保護腎功能。'
+      },
+      {
+        id: 'c-5', title: '病例 5：尿毒症併發高鉀血症', tag: '腎臟急症',
+        history: '20歲女性，慢性腎衰竭尿毒症期，近期服用卡托普利，並大量進食橙子、香蕉。出現口唇麻木、四肢無力、心悸。',
+        exam: '急診首選檢查：12 導聯心電圖（見 T 波高尖）+ 急查血鉀。',
+        diag: '1. 慢性腎衰竭（尿毒症期）；2. 急性高鉀血症。',
+        treat: '① 立即停用卡托普利及一切含鉀食物藥物；② 拮抗鉀對心肌毒性：10% 葡萄糖酸鈣 10-20 ml 緩慢靜注；③ 促進鉀轉移入細胞內：胰島素 + 高滲葡萄糖靜滴、5% 碳酸氫鈉靜滴；④ 排鉀治療：利尿劑（若有尿），首選緊急血液透析。'
+      },
+      {
+        id: 'c-6', title: '病例 6：慢性肺源性心臟病 + II 型呼吸衰竭 + 左側自發性氣胸', tag: '呼吸系統',
+        history: '60歲男性，慢支肺氣腫病史多年，下肢水腫、頸靜脈怒張，突發左側胸痛與嚴重紫紺。',
+        exam: '胸片示左側氣胸，肺組織壓縮約 30%。',
+        diag: '1. 慢性肺源性心臟病（失代償期）；2. II 型呼吸衰竭；3. 左側自發性氣胸（壓縮 30%）。',
+        treat: '① 積極排氣（胸腔穿刺抽氣或閉式引流，因基礎肺功能差，30%亦須積極引流）；② 低流量吸氧、抗感染、解除氣道痙攣；③ 審慎利尿、控制右心衰。'
+      },
+      {
+        id: 'c-7', title: '病例 7：主動脈夾層（I 型）', tag: '循環急症',
+        history: '52歲男性，長期高血壓，突發前胸至後背「撕裂樣」劇痛，難以忍受。',
+        exam: '查體雙上肢血壓明顯不對稱，主動脈瓣區可聞及舒張期雜音。主動脈 CTA 證實夾層累及升主動脈至腹主動脈。',
+        diag: '主動脈夾層（DeBakey I 型 / Stanford A 型）。',
+        treat: '① 絕對臥床休息、強力鎮痛（嗎啡）；② 快速控制血壓與心率：β 受體阻斷劑（減弱心肌收縮力 dP/dt）聯合硝普鈉，目標收縮壓 100-120 mmHg、心率 60 次/分；③ 盡早急診外科手術治療。'
+      },
+      {
+        id: 'c-8', title: '病例 8：腎病綜合徵', tag: '腎臟系統',
+        history: '24歲男性，全身明顯水腫 1 個月，尿中泡沫增多。',
+        exam: '24 小時尿蛋白定量 13 g（>3.5 g/d），血清白蛋白 ALB 18.7 g/L（<30 g/L），伴高脂血症。',
+        diag: '腎病綜合徵（具備大量蛋白尿、低白蛋白血症、水腫、高脂血症）。',
+        treat: '① 一般治療：優質蛋白飲食、限鹽、利尿消腫；② 核心治療：糖皮質激素（如潑尼松，足量、慢減、長程），必要時加用免疫抑制劑；③ 併發症防治：抗凝（防血栓）、降脂、減少尿蛋白（ACEI/ARB）。'
+      },
+      {
+        id: 'c-9', title: '病例 9：急性腎盂腎炎', tag: '腎臟系統',
+        history: '39歲女性，突發寒戰、高熱，伴左側腰痛及尿頻、尿急、尿痛（膀胱刺激徵）。',
+        exam: '左腎區叩擊痛陽性；尿常規 WBC 40-60/HP，可見白細胞管型。',
+        diag: '急性腎盂腎炎。',
+        treat: '① 多飲水、勤排尿；② 留取中段尿培養後立即給予經驗性抗感染治療（首選喹諾酮類或三代頭孢菌素），療程通常 10-14 天，後續依藥敏調整。'
+      },
+      {
+        id: 'c-10', title: '病例 10：肝炎肝硬化失代償期 + 肝性腦病（II-III期）', tag: '消化系統',
+        history: '56歲男性，乙肝病史 20 年，高蛋白飲食後出現性格改變、行為異常、嗜睡、意識模糊。',
+        exam: '撲翼樣震顫陽性，血氨明顯升高達 1410 μmol/L。',
+        diag: '1. 肝炎後肝硬化（失代償期）；2. 肝性腦病（II-III 期）。',
+        treat: '① 去除誘因、暫停蛋白飲食、防止便秘；② 減少腸道氨的生成與吸收：乳果糖口服或灌腸（酸化腸道）、利福昔明；③ 促進氨代謝：門冬氨酸鳥氨酸；④ 支鏈胺基酸、對症護肝與維持水電解質平衡。'
+      },
+      {
+        id: 'c-11', title: '病例 11：重症急性胰腺炎 + 膽囊炎 + 膽石症', tag: '消化急症',
+        history: '50歲女性，暴飲暴食後突發上腹部持續性劇痛，向腰背部放射，伴噁心嘔吐、腹脹、休克表現。',
+        exam: '血澱粉酶高達 4365 U/L，B 超/CT 示膽囊結石、胰腺腫脹伴周圍大量滲出。',
+        diag: '1. 重症急性胰腺炎（SAP）；2. 膽囊炎、膽石症。',
+        treat: '① 禁食、胃腸減壓；② 積極液體復甦、糾正休克與電解質紊亂；③ 鎮痛解痙、抑酸及抑制胰酶分泌（生長抑素/奧曲肽）；④ 早期腸內營養支持、預防性抗感染；⑤ 必要時 ERCP 取石或外科處理膽道梗阻。'
+      },
+      {
+        id: 'c-12', title: '病例 12：類風濕關節炎 + 高尿酸血症', tag: '風濕免疫',
+        history: '46歲女性，雙手掌指關節、近端指間關節及腕關節對稱性腫痛 2 年，晨僵 > 1 小時。',
+        exam: '類風濕因子（RF）568 IU/ml，伴血尿酸升高。',
+        diag: '1. 類風濕關節炎（RA）；2. 高尿酸血症。',
+        treat: '① RA 治療：非甾體抗炎藥（NSAIDs）緩解症狀，早期聯合改善病情抗風濕藥（DMARDs，如甲氨蝶呤為錨定藥），活動期可小劑量短程用激素或生物製劑；② 高尿酸血症：低嘌呤飲食、多飲水，必要時降尿酸藥物治療。'
+      }
+    ];
+
+    // ==================== 狀態管理 ====================
+    let currentTab = 'internal';
+    let currentInternalFilter = '全部';
+    let globalMask = false;
+    let quizAnswers = {}; // { id: selectedIndex }
+    let allCasesExpanded = false;
+
+    // 從 localStorage 讀取進度與錯題
+    let masteredSet = new Set(JSON.parse(localStorage.getItem('tcm_mastered') || '[]'));
+    let mistakesList = JSON.parse(localStorage.getItem('tcm_mistakes') || '[]');
+
+    function saveState() {
+      localStorage.setItem('tcm_mastered', JSON.stringify([...masteredSet]));
+      localStorage.setItem('tcm_mistakes', JSON.stringify(mistakesList));
+      localStorage.setItem('tcm_micro_quiz', JSON.stringify(microQuizAnswers));
+      document.getElementById('progress-text').textContent = masteredSet.size;
+      document.getElementById('mistake-count').textContent = mistakesList.length;
+    }
+
+    // ==================== 頁籤切換 ====================
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`tab-${tab}`).classList.remove('hidden');
+
+      // 桌面端樣式
+      document.querySelectorAll('.tab-btn-desktop').forEach(btn => {
+        if (btn.dataset.tab === tab) {
+          btn.classList.add('border-sage', 'text-white', 'bg-white/10');
+          btn.classList.remove('border-transparent', 'text-slate-300');
+        } else {
+          btn.classList.remove('border-sage', 'text-white', 'bg-white/10');
+          btn.classList.add('border-transparent', 'text-slate-300');
+        }
+      });
+
+      // 手機端樣式
+      document.querySelectorAll('.tab-btn-mobile').forEach(btn => {
+        if (btn.dataset.tab === tab) {
+          btn.classList.add('text-indigoDark', 'bg-sageLight');
+          btn.classList.remove('text-textMuted');
+        } else {
+          btn.classList.remove('text-indigoDark', 'bg-sageLight');
+          btn.classList.add('text-textMuted');
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchPharmSub(sub) {
+      document.querySelectorAll('.pharm-sub-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`pharm-${sub}`).classList.remove('hidden');
+      document.querySelectorAll('.pharm-sub-btn').forEach(btn => {
+        if (btn.dataset.sub === sub) {
+          btn.className = 'pharm-sub-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sage text-white whitespace-nowrap transition';
+        } else {
+          btn.className = 'pharm-sub-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-card text-textMain border border-borderSoft whitespace-nowrap transition';
+        }
+      });
+    }
+
+    // ==================== 全域搜尋與遮蔽 ====================
+    function toggleGlobalMask() {
+      globalMask = !globalMask;
+      const btn = document.getElementById('toggle-mask-btn');
+      const label = document.getElementById('mask-btn-label');
+      if (globalMask) {
+        btn.classList.add('bg-sage', 'text-white');
+        btn.classList.remove('text-sage', 'hover:bg-sageLight');
+        label.textContent = '顯示全部答案';
+      } else {
+        btn.classList.remove('bg-sage', 'text-white');
+        btn.classList.add('text-sage', 'hover:bg-sageLight');
+        label.textContent = '開啟遮蔽自測';
+      }
+      renderInternal();
+      renderShanghan();
+    }
+
+    function handleSearch() {
+      renderInternal();
+      renderQuiz();
+      renderFlashcards();
+      renderShanghan();
+      renderCases();
+      renderMicroQuiz();
+      renderMicroFlashcards();
+      renderMicroShort();
+    }
+
+    function toggleReveal(el) {
+      el.classList.toggle('revealed');
+    }
+
+    function toggleMastered(id) {
+      if (masteredSet.has(id)) {
+        masteredSet.delete(id);
+      } else {
+        masteredSet.add(id);
+      }
+      saveState();
+      renderInternal();
+    }
+
+    // ==================== 渲染：中醫內科學 ====================
+    function filterInternal(sys) {
+      currentInternalFilter = sys;
+      document.querySelectorAll('#internal-filters .filter-chip').forEach(btn => {
+        if (btn.textContent.startsWith(sys)) {
+          btn.className = 'filter-chip active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-indigoDark text-white shadow-sm transition';
+        } else {
+          btn.className = 'filter-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-card text-textMain border border-borderSoft hover:bg-sageLight transition';
+        }
+      });
+      renderInternal();
+    }
+
+    function renderInternal() {
+      const q = document.getElementById('search-input').value.trim().toLowerCase();
+      const container = document.getElementById('internal-list');
+      const filtered = internalData.filter(item => {
+        const matchSys = currentInternalFilter === '全部' || item.sys === currentInternalFilter;
+        const matchText = !q || item.title.toLowerCase().includes(q) ||
+          item.syndromes.some(s => (s.name + s.method + s.formula).toLowerCase().includes(q));
+        return matchSys && matchText;
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="col-span-full text-center py-10 text-textMuted text-sm">找不到符合「${q}」的病證資料</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const isMastered = masteredSet.has(item.id);
+        const maskClass = globalMask ? 'mask-blur' : '';
+        return `
+          <div class="bg-card rounded-2xl p-4 shadow-sm border ${isMastered ? 'border-sage/70 bg-sageLight/20' : 'border-borderSoft'} flex flex-col">
+            <div class="flex items-start justify-between gap-2 pb-2.5 mb-2.5 border-b border-borderSoft">
+              <div>
+                <span class="inline-block text-[10px] font-semibold px-2 py-0.5 rounded-full bg-indigoDark/10 text-indigoDark mb-1">${item.sys}</span>
+                <h3 class="text-base font-bold text-indigoDark">${item.title}</h3>
+              </div>
+              <button onclick="toggleMastered('${item.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-medium border transition ${isMastered ? 'bg-sage text-white border-sage' : 'bg-paper text-textMuted border-borderSoft hover:border-sage'}">
+                ${isMastered ? '✓ 已掌握' : '標記掌握'}
+              </button>
+            </div>
+            <div class="space-y-2 text-xs sm:text-sm">
+              ${item.syndromes.map(s => `
+                <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 py-1.5 border-b border-borderSoft/50 last:border-0">
+                  <span class="font-semibold text-textMain shrink-0">${s.name}</span>
+                  <div class="flex flex-wrap items-center gap-x-2 gap-y-1 sm:justify-end">
+                    <span class="text-textMuted text-xs ${maskClass}" onclick="toggleReveal(this)">${s.method}</span>
+                    <span class="font-semibold text-sageDark ${maskClass}" onclick="toggleReveal(this)">${s.formula}</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== 渲染：藥理學 ====================
+    function renderQuiz() {
+      const q = document.getElementById('search-input').value.trim().toLowerCase();
+      const container = document.getElementById('quiz-list');
+      const filtered = pharmQuiz.filter(item => !q || item.q.toLowerCase().includes(q) || item.exp.toLowerCase().includes(q));
+      document.getElementById('quiz-total').textContent = pharmQuiz.length;
+      document.getElementById('quiz-answered').textContent = Object.keys(quizAnswers).length;
+      document.getElementById('quiz-correct').textContent = Object.entries(quizAnswers).filter(([id, ans]) => {
+        const item = pharmQuiz.find(x => x.id === id);
+        return item && item.ans === ans;
+      }).length;
+
+      container.innerHTML = filtered.map((item, idx) => {
+        const userAns = quizAnswers[item.id];
+        const answered = userAns !== undefined;
+        return `
+          <div class="bg-card rounded-2xl p-4 shadow-sm border border-borderSoft">
+            <p class="text-sm font-bold text-indigoDark mb-3">${idx + 1}. ${item.q}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${item.opts.map((opt, oIdx) => {
+                let btnCls = 'bg-paper border-borderSoft text-textMain hover:bg-sageLight/60';
+                if (answered) {
+                  if (oIdx === item.ans) btnCls = 'bg-sageLight border-sage text-sageDark font-semibold';
+                  else if (oIdx === userAns) btnCls = 'bg-warnBg border-rose-400 text-warnText';
+                  else btnCls = 'bg-paper border-borderSoft text-textMuted opacity-70';
+                }
+                return `
+                  <button ${answered ? 'disabled' : ''} onclick="answerQuiz('${item.id}', ${oIdx})"
+                    class="text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition ${btnCls}">
+                    ${String.fromCharCode(65 + oIdx)}. ${opt}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            ${answered ? `
+              <div class="mt-3 p-3 rounded-xl text-xs leading-relaxed ${userAns === item.ans ? 'bg-sageLight/60 text-sageDark' : 'bg-warnBg text-warnText'}">
+                <span class="font-bold">${userAns === item.ans ? '答對了！' : '答錯了（已加入錯題本）。'}</span>
+                正確答案：<b>${String.fromCharCode(65 + item.ans)}</b>。${item.exp}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function answerQuiz(id, optIdx) {
+      const item = pharmQuiz.find(x => x.id === id);
+      quizAnswers[id] = optIdx;
+      if (optIdx !== item.ans) {
+        if (!mistakesList.some(m => m.id === id)) {
+          mistakesList.push({ id, q: item.q, ans: item.opts[item.ans], exp: item.exp });
+        }
+      }
+      saveState();
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      quizAnswers = {};
+      renderQuiz();
+    }
+
+    function renderFlashcards() {
+      const q = document.getElementById('search-input').value.trim().toLowerCase();
+      const container = document.getElementById('flashcard-list');
+      const filtered = pharmFlashcards.filter(c => !q || (c.term + c.def).toLowerCase().includes(q));
+      container.innerHTML = filtered.map(c => `
+        <div class="perspective-1000 h-36 cursor-pointer" onclick="this.firstElementChild.classList.toggle('rotate-y-180')">
+          <div class="transform-style-3d relative w-full h-full">
+            <!-- 正面 -->
+            <div class="backface-hidden absolute inset-0 bg-card border border-borderSoft rounded-2xl shadow-sm flex flex-col items-center justify-center p-4 text-center">
+              <span class="text-[10px] text-sage font-semibold mb-1">點擊翻面</span>
+              <h4 class="text-base font-bold text-indigoDark">${c.term}</h4>
+            </div>
+            <!-- 背面 -->
+            <div class="backface-hidden rotate-y-180 absolute inset-0 bg-indigoDark text-white rounded-2xl shadow-sm flex items-center justify-center p-4 text-center">
+              <p class="text-xs sm:text-sm leading-relaxed">${c.def}</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderShort() {
+      const container = document.getElementById('short-list');
+      container.innerHTML = pharmShort.map(s => {
+        if (s.isTable) {
+          return `
+            <div class="bg-card rounded-2xl p-4 shadow-sm border border-borderSoft overflow-x-auto">
+              <h4 class="text-sm font-bold text-indigoDark mb-3">${s.title}</h4>
+              <table class="w-full text-xs sm:text-sm border-collapse min-w-[480px]">
+                <thead>
+                  <tr class="bg-indigoDark text-white">
+                    ${s.rows[0].map(h => `<th class="p-2.5 text-left font-semibold">${h}</th>`).join('')}
+                  </tr>
+                </thead>
+                <tbody>
+                  ${s.rows.slice(1).map((r, i) => `
+                    <tr class="${i % 2 === 0 ? 'bg-paper/60' : 'bg-card'} border-b border-borderSoft">
+                      ${r.map((cell, ci) => `<td class="p-2.5 ${ci === 0 ? 'font-semibold text-indigoDark' : 'text-textMain'}">${cell}</td>`).join('')}
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `;
+        }
+        return `
+          <div class="bg-card rounded-2xl p-4 shadow-sm border border-borderSoft">
+            <h4 class="text-sm font-bold text-indigoDark mb-2">${s.title}</h4>
+            <p class="text-xs sm:text-sm text-textMain leading-relaxed">${s.content}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== 渲染：傷寒論 ====================
+    function renderShanghan() {
+      const q = document.getElementById('search-input').value.trim().toLowerCase();
+      const mContainer = document.getElementById('shanghan-meridians');
+      const vContainer = document.getElementById('shanghan-verses');
+      const maskClass = globalMask ? 'mask-blur' : '';
+
+      mContainer.innerHTML = shanghanMeridians
+        .filter(m => !q || (m.title + m.outline + m.formulas + m.path).toLowerCase().includes(q))
+        .map(m => `
+          <div class="bg-card rounded-2xl p-4 shadow-sm border border-borderSoft space-y-2 text-xs sm:text-sm">
+            <div class="flex items-center justify-between border-b border-borderSoft pb-2">
+              <h3 class="text-base font-bold text-indigoDark">${m.title}</h3>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-sageLight text-sageDark font-medium">${m.method}</span>
+            </div>
+            <p><b class="text-indigoDark">提綱：</b>${m.outline}</p>
+            <p><b class="text-indigoDark">病機：</b>${m.path}</p>
+            <p><b class="text-indigoDark">代表方：</b><span class="text-sageDark font-semibold ${maskClass}" onclick="toggleReveal(this)">${m.formulas}</span></p>
+          </div>
+        `).join('');
+
+      vContainer.innerHTML = shanghanVerses
+        .filter(v => !q || (v.text + v.key).toLowerCase().includes(q))
+        .map(v => `
+          <div class="bg-card rounded-xl p-3.5 shadow-sm border border-borderSoft flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm">
+            <div>
+              <span class="inline-block text-[10px] font-bold bg-paper border border-borderSoft px-1.5 py-0.5 rounded mr-1.5 text-textMuted">${v.num}</span>
+              <span class="text-textMain leading-relaxed">${v.text}</span>
+            </div>
+            <span class="shrink-0 font-bold text-sageDark ${maskClass}" onclick="toggleReveal(this)">${v.key}</span>
+          </div>
+        `).join('');
+    }
+
+    // ==================== 渲染：內科病例分析 ====================
+    function renderCases() {
+      const q = document.getElementById('search-input').value.trim().toLowerCase();
+      const container = document.getElementById('cases-list');
+      const filtered = casesData.filter(c => !q || (c.title + c.history + c.exam + c.diag + c.treat).toLowerCase().includes(q));
+
+      container.innerHTML = filtered.map(c => `
+        <div class="bg-card rounded-2xl p-4 shadow-sm border border-borderSoft space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-bold text-indigoDark">${c.title}</h3>
+            <span class="shrink-0 text-[10px] px-2 py-0.5 rounded-full bg-indigoDark/10 text-indigoDark font-semibold">${c.tag}</span>
+          </div>
+          <p class="text-xs sm:text-sm text-textMain leading-relaxed"><b>病史：</b>${c.history}</p>
+          <p class="text-xs sm:text-sm text-textMain leading-relaxed bg-paper p-2.5 rounded-xl border border-borderSoft/70"><b>檢查數據：</b>${c.exam}</p>
+          <div>
+            <button onclick="toggleCaseAnswer('${c.id}')" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-sageLight text-sageDark hover:bg-sage hover:text-white text-xs font-semibold transition flex items-center justify-center gap-1.5">
+              <span>顯示診斷與治療原則</span>
+            </button>
+            <div id="case-ans-${c.id}" class="${allCasesExpanded ? '' : 'hidden'} mt-3 p-3.5 rounded-xl bg-indigoDark/5 border border-indigoDark/15 text-xs sm:text-sm space-y-2">
+              <p><b class="text-indigoDark">診斷：</b>${c.diag}</p>
+              <p><b class="text-sageDark">治療原則：</b>${c.treat}</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleCaseAnswer(id) {
+      const el = document.getElementById(`case-ans-${id}`);
+      el.classList.toggle('hidden');
+    }
+
+    function toggleAllCases() {
+      allCasesExpanded = !allCasesExpanded;
+      document.getElementById('btn-toggle-cases').textContent = allCasesExpanded ? '全部摺疊' : '全部展開';
+      renderCases();
+    }
+
+    // ==================== 微生物學功能與渲染 ====================
+    function switchMicroSub(sub) {
+      document.querySelectorAll('.micro-sub-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`micro-${sub}`).classList.remove('hidden');
+      document.querySelectorAll('.micro-sub-btn').forEach(btn => {
+        if (btn.dataset.sub === sub) {
+          btn.className = 'micro-sub-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sage text-white whitespace-nowrap transition';
+        } else {
+          btn.className = 'micro-sub-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-card text-textMain border border-borderSoft whitespace-nowrap transition';
+        }
+      });
+    }
+
+    function renderMicroQuiz() {
+      const q = document.getElementById('search-input').value.trim().toLowerCase();
+      const container = document.getElementById('micro-quiz-list');
+      const filtered = microQuiz.filter(item => !q || item.q.toLowerCase().includes(q) || item.exp.toLowerCase().includes(q));
+      document.getElementById('micro-quiz-total').textContent = microQuiz.length;
+      document.getElementById('micro-quiz-answered').textContent = Object.keys(microQuizAnswers).length;
+      document.getElementById('micro-quiz-correct').textContent = Object.entries(microQuizAnswers).filter(([id, ans]) => {
+        const item = microQuiz.find(x => x.id === id);
+        return item && item.ans === ans;
+      }).length;
+
+      container.innerHTML = filtered.map((item, idx) => {
+        const userAns = microQuizAnswers[item.id];
+        const answered = userAns !== undefined;
+        return `
+          <div class="bg-card rounded-2xl p-4 shadow-sm border border-borderSoft">
+            <p class="text-sm font-bold text-indigoDark mb-3">${idx + 1}. ${item.q}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${item.opts.map((opt, oIdx) => {
+                let btnCls = 'bg-paper border-borderSoft text-textMain hover:bg-sageLight/60';
+                if (answered) {
+                  if (oIdx === item.ans) btnCls = 'bg-sageLight border-sage text-sageDark font-semibold';
+                  else if (oIdx === userAns) btnCls = 'bg-warnBg border-rose-400 text-warnText';
+                  else btnCls = 'bg-paper border-borderSoft text-textMuted opacity-70';
+                }
+                return `
+                  <button ${answered ? 'disabled' : ''} onclick="answerMicroQuiz('${item.id}', ${oIdx})"
+                    class="text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition ${btnCls}">
+                    ${String.fromCharCode(65 + oIdx)}. ${opt}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            ${answered ? `
+              <div class="mt-3 p-3 rounded-xl text-xs leading-relaxed ${userAns === item.ans ? 'bg-sageLight/60 text-sageDark' : 'bg-warnBg text-warnText'}">
+                <span class="font-bold">${userAns === item.ans ? '答對了！' : '答錯了（已加入錯題本）。'}</span>
+                正確答案：<b>${String.fromCharCode(65 + item.ans)}</b>。${item.exp}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function answerMicroQuiz(id, optIdx) {
+      const item = microQuiz.find(x => x.id === id);
+      microQuizAnswers[id] = optIdx;
+      if (optIdx === item.ans) {
+        masteredSet.add(id);
+      } else {
+        if (!mistakesList.some(m => m.id === id)) {
+          mistakesList.push({ id, q: `[微生物] ${item.q}`, ans: item.opts[item.ans], exp: item.exp });
+        }
+      }
+      saveState();
+      renderMicroQuiz();
+    }
+
+    function resetMicroQuiz() {
+      microQuizAnswers = {};
+      saveState();
+      renderMicroQuiz();
+    }
+
+    function renderMicroFlashcards() {
+      const q = document.getElementById('search-input').value.trim().toLowerCase();
+      const container = document.getElementById('micro-flashcard-list');
+      const filtered = microFlashcards.filter(c => !q || (c.term + c.def).toLowerCase().includes(q));
+      container.innerHTML = filtered.map(c => `
+        <div class="perspective-1000 h-36 cursor-pointer" onclick="this.firstElementChild.classList.toggle('rotate-y-180')">
+          <div class="transform-style-3d relative w-full h-full">
+            <div class="backface-hidden absolute inset-0 bg-card border border-borderSoft rounded-2xl shadow-sm flex flex-col items-center justify-center p-4 text-center">
+              <span class="text-[10px] text-sage font-semibold mb-1">點擊翻面</span>
+              <h4 class="text-base font-bold text-indigoDark">${c.term}</h4>
+            </div>
+            <div class="backface-hidden rotate-y-180 absolute inset-0 bg-indigoDark text-white rounded-2xl shadow-sm flex items-center justify-center p-4 text-center">
+              <p class="text-xs sm:text-sm leading-relaxed">${c.def}</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderMicroShort() {
+      const q = document.getElementById('search-input').value.trim().toLowerCase();
+      const container = document.getElementById('micro-short-list');
+      const filtered = microShort.filter(s => !q || (s.title + s.content).toLowerCase().includes(q));
+      container.innerHTML = filtered.map(s => `
+        <div class="bg-card rounded-2xl border border-borderSoft shadow-sm overflow-hidden">
+          <button onclick="document.getElementById('ms-body-${s.id}').classList.toggle('hidden')" class="w-full px-4 py-3.5 text-left flex items-center justify-between gap-2 hover:bg-paper transition">
+            <span class="text-sm font-bold text-indigoDark">${s.title}</span>
+            <span class="text-xs text-sage font-semibold shrink-0">展開 / 收合</span>
+          </button>
+          <div id="ms-body-${s.id}" class="${allMicroShortExpanded ? '' : 'hidden'} px-4 pb-4 pt-1 text-xs sm:text-sm text-textMain leading-relaxed border-t border-borderSoft/50 bg-paper/40">
+            ${s.content}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleAllMicroShort() {
+      allMicroShortExpanded = !allMicroShortExpanded;
+      document.getElementById('btn-toggle-micro-short').textContent = allMicroShortExpanded ? '全部摺疊' : '全部展開';
+      renderMicroShort();
+    }
+
+    function renderMicroTables() {
+      const container = document.getElementById('micro-tables-list');
+      container.innerHTML = microTables.map(t => `
+        <div class="bg-card rounded-2xl p-4 shadow-sm border border-borderSoft overflow-x-auto">
+          <h4 class="text-sm font-bold text-indigoDark mb-3">${t.title}</h4>
+          <table class="w-full text-xs sm:text-sm border-collapse min-w-[480px]">
+            <thead>
+              <tr class="bg-indigoDark text-white">
+                ${t.rows[0].map(h => `<th class="p-2.5 text-left font-semibold">${h}</th>`).join('')}
+              </tr>
+            </thead>
+            <tbody>
+              ${t.rows.slice(1).map((r, i) => `
+                <tr class="${i % 2 === 0 ? 'bg-paper/60' : 'bg-card'} border-b border-borderSoft">
+                  ${r.map((cell, ci) => `<td class="p-2.5 ${ci === 0 ? 'font-semibold text-indigoDark' : 'text-textMain'}">${cell}</td>`).join('')}
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `).join('');
+    }
+      document.getElementById('mistakes-modal').classList.remove('hidden');
+    }
+
+    function closeMistakesModal() {
+      document.getElementById('mistakes-modal').classList.add('hidden');
+    }
+
+    function clearMistakes() {
+      mistakesList = [];
+      saveState();
+      openMistakesModal();
+    }
+
+    // ==================== 初始化 ====================
+    window.onload = function () {
+      saveState();
+      switchTab('internal');
+      renderInternal();
+      renderQuiz();
+      renderFlashcards();
+      renderShort();
+      renderShanghan();
+      renderCases();
+      renderMicroQuiz();
+      renderMicroFlashcards();
+      renderMicroShort();
+      renderMicroTables();
+    };
+  </script>
+</body>
+</html>
